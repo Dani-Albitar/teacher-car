@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191D">
+  <title>تيتشر كار — نظام إدارة معارض السيارات لأندرويد</title>
+  <meta name="description" content="تطبيق تيتشر كار لإدارة معارض السيارات الجديدة والمستعملة في سوريا: محاسبة دقيقة بالدولار والليرة، مخطط فحص 13 قطعة للدهان والهيكل، طباعة بلوتوث وعقود A4 قانونية، وعزل مالي تام للموظفين، مع عمل كامل بدون إنترنت.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SY">
+  <meta property="og:title" content="تيتشر كار — نظام إدارة معارض السيارات لأندرويد">
+  <meta property="og:description" content="إدارة احترافية لمعارض السيارات الجديدة والمستعملة، محاسبة دقيقة بالدولار والليرة، طباعة حرارية وعقود A4، وعزل مالي تام للموظفين.">
+  <meta property="og:image" content="assets/brand/app_icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/brand/app_icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">الانتقال إلى المحتوى الرئيسي</a>
+  <div id="copy-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================================
+       1. Sticky Top Navigation Bar
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="تيتشر كار — الصفحة الرئيسية">
+          <img class="brand-lockup__mark" src="assets/brand/logo_mark_dark.svg" alt="" width="36" height="36">
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">تيتشر كار</span>
+            <span class="brand-lockup__sub">إدارة معارض السيارات</span>
+          </span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-links">
+            <li><a href="#features">المزايا</a></li>
+            <li><a href="#showcase">الواجهات والعقود</a></li>
+            <li><a href="#privacy">المالك والموظف</a></li>
+            <li><a href="#download">التحميل والتثبيت</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#download" class="btn btn-primary-dark btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>تحميل التطبيق</span>
+          </a>
+        </div>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="فتح القائمة">
+          <svg id="nav-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg id="nav-icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="قائمة الجوال">
+      <ul class="mobile-drawer__links">
+        <li><a href="#features">المزايا</a></li>
+        <li><a href="#showcase">الواجهات والعقود</a></li>
+        <li><a href="#privacy">المالك والموظف</a></li>
+        <li><a href="#download">التحميل والتثبيت</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span>تحميل التطبيق لأندرويد <span class="ltr-iso">(APK)</span></span>
+        </a>
+        <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
+          <span class="wa-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
+              <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
+            </svg>
+          </span>
+          <span>تواصل عبر واتساب</span>
+          <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. Hero Section (Dark Asphalt Editorial)
+         ==================================================================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="section-eyebrow section-eyebrow--dark">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>مصمّم خصيصاً لمعارض السيارات الحديثة في سوريا</span>
+            </div>
+
+            <h1 class="hero-title">
+              إدارة معرض سياراتك
+              <span class="hero-title__accent">بدقة محاسبية</span>
+              وحماية كاملة لأسرار عملك
+            </h1>
+
+            <p class="hero-subtitle">
+              تطبيق «تيتشر كار» لأجهزة أندرويد يجمع إدارة السيارات الجديدة والمستعملة، محاسبة رأس المال والأقساط والشراكات والأمانات، الطباعة الحرارية الفورية وعقود <span class="ltr-iso">A4</span> القانونية، وعزل بيانات الموظفين الكامل — يعمل بكفاءة تامة بدون إنترنت ويتزامن تلقائياً عند توفر الشبكة.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span>تحميل التطبيق لأندرويد <span class="ltr-iso">(APK)</span></span>
+              </a>
+
+              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark" aria-label="تواصل عبر واتساب للحصول على ترخيص معرضك على الرقم +963 997 804 468">
+                <span class="wa-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
+                    <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
+                  </svg>
+                </span>
+                <span>تواصل عبر واتساب</span>
+                <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
+              </a>
+            </div>
+
+            <!-- Live Release Metadata Card hydrated from downloads/release-meta.json -->
+            <div class="hero-meta-card" aria-label="معلومات إصدار التطبيق">
+              <div class="hero-meta-row">
+                <span class="meta-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/>
+                    <path d="M12 12l8-4.5M12 12v10M12 12L4 7.5"/>
+                  </svg>
+                  <span>الإصدار:</span>
+                  <strong class="ltr-iso" data-meta="version">v1.0.0</strong>
+                </span>
+
+                <span class="meta-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                    <line x1="10" y1="18" x2="14" y2="18"/>
+                  </svg>
+                  <span>أندرويد <span class="ltr-iso">7.0</span> فأحدث</span>
+                </span>
+
+                <span class="meta-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+                    <polyline points="14 2 14 7 19 7"/>
+                  </svg>
+                  <span>الحجم:</span>
+                  <strong data-meta="sizeLabel">77.4 ميجابايت</strong>
+                </span>
+              </div>
+
+              <div class="sha-pill-row">
+                <span class="sha-pill-label">
+                  <span class="ltr-iso">SHA-256:</span>
+                  <code class="sha-code mono ltr-iso" data-meta="sha256">80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b</code>
+                </span>
+                <button type="button" class="btn-copy-pill" data-copy-sha aria-label="نسخ بصمة التحقق SHA-256">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span data-copy-label>نسخ البصمة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Handcrafted Android Device Stage -->
+          <div class="hero-stage">
+            <div class="device-stage-wrap">
+              <div class="android-frame">
+                <div class="android-frame__bezel">
+                  <span class="android-frame__camera" aria-hidden="true"></span>
+                  <button
+                    id="hero-device-zoom"
+                    type="button"
+                    class="showcase-zoom-trigger"
+                    data-lightbox-src="assets/screens/dashboard-dark.png"
+                    data-lightbox-caption="لوحة معرض السيارات الرئيسية — الوضع الداكن"
+                    aria-label="تكبير معاينة شاشة التطبيق">
+                    <img
+                      id="hero-device-img"
+                      class="android-frame__screen"
+                      src="assets/screens/dashboard-dark.png"
+                      alt="لوحة معرض السيارات الرئيسية — الوضع الداكن"
+                      width="360"
+                      height="780">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stage-controls" role="group" aria-label="تبديل شاشة المعاينة">
+              <button type="button" class="stage-pill is-active" data-hero-screen="dashboard" aria-pressed="true">لوحة المعرض</button>
+              <button type="button" class="stage-pill" data-hero-screen="carFile" aria-pressed="false">ملف السيارة</button>
+              <button type="button" class="stage-pill" data-hero-screen="employee" aria-pressed="false">واجهة الموظف</button>
+              <button type="button" id="hero-theme-toggle" class="stage-theme-btn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <span id="hero-theme-label">الوضع الفاتح</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Trust Pillars Strip
+         ==================================================================== -->
+    <section class="pillars-band" aria-label="ركائز تيتشر كار الأساسية">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
+                <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+                <circle cx="7.5" cy="16.5" r="1"/>
+                <circle cx="16.5" cy="16.5" r="1"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">جديدة ومستعملة</h2>
+              <p class="pillar-desc">تنظيم متكامل لسيارات زيرو كم والمستعملة والواردة بالطريق مع سجل حالة فني دقيق.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <circle cx="12" cy="19.5" r="1"/>
+                <line x1="3" y1="3" x2="21" y2="21"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">عمل بدون إنترنت</h2>
+              <p class="pillar-desc">إضافة وبيع وطباعة وسندات فورية داخل المعرض حتى عند انقطاع الشبكة، مع مزامنة تلقائية لاحقاً.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">عزل مالي تام للموظفين</h2>
+              <p class="pillar-desc">واجهة مستقلة للموظف تعرض المواصفات وسعر العرض فقط، دون وصول أي تكلفة أو ربح لجهازه.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 3 18 3 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title">طباعة بلوتوث وعقود <span class="ltr-iso">A4</span></h2>
+              <p class="pillar-desc">بطاقات مواصفات وسندات على طابعات <span class="ltr-iso">58/80mm</span> وعقود بيع وأمانة رسمية بتفقيط تلقائي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Core Capabilities Bento Grid (Warm Stone Section)
+         ==================================================================== -->
+    <section id="features" class="section-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow section-eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>قدرات تشغيلية متكاملة</span>
+          </div>
+          <h2 class="section-title">كل ما يحتاجه معرضك في أداة تنفيذية واحدة</h2>
+          <p class="section-lead">
+            صُمّمت كل شاشة ومستند في «تيتشر كار» على مقاس العمل اليومي لمعارض السيارات؛ من لحظة استلام السيارة أو شرائها حتى الفراغة، التسوية المالية، والأرشفة الآمنة.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Cars + 13-Panel BodyMap -->
+          <article class="bento-card bento-card--span-7">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
+                  <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+                  <line x1="7" y1="4" x2="17" y2="4"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">01</span>
+            </div>
+            <h3 class="bento-title">إدارة السيارات الجديدة والمستعملة ومخطط فحص <span class="ltr-iso">13</span> قطعة</h3>
+            <p class="bento-desc">
+              سجّل مواصفات السيارة الكاملة، الصور، الوارد، الجمركة، اللوحة، وتاريخ انتهاء الترسيم مع دعم الضمان للسيارات الجديدة (زيرو كم). للسيارات المستعملة، يتيح لك المخطط التفاعلي تحديد حالة كل قطعة من القطع الـ <span class="ltr-iso">13</span> للدهان والهيكل مع توليد ملخص فني تلقائي يظهر في العقود وبطاقات المواصفات.
+            </p>
+            <div class="token-row" aria-label="حالات القطع الخمس في مخطط الهيكل">
+              <span class="token-pill token-original"><span class="token-pill__code"><span>أ</span></span> أصلي (وكالة)</span>
+              <span class="token-pill token-cosmetic"><span class="token-pill__code"><span>ر</span></span> رش تجميلي</span>
+              <span class="token-pill token-filler"><span class="token-pill__code"><span>م</span></span> معجون</span>
+              <span class="token-pill token-replaced"><span class="token-pill__code"><span>ب</span></span> مبدّل</span>
+              <span class="token-pill token-damaged"><span class="token-pill__code"><span>ض</span></span> مضروب</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Exact Accounting -->
+          <article class="bento-card bento-card--span-5 bento-card--asphalt">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="13" rx="2"/>
+                  <path d="M16 12.5h2"/>
+                  <path d="M3 10h18"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">02</span>
+            </div>
+            <h3 class="bento-title">محاسبة دقيقة بالدولار والليرة السورية</h3>
+            <p class="bento-desc">
+              احسب رأس المال الفعلي لكل سيارة تلقائياً مع مصاريفها، وتابع العربون، الدفعات والأقساط الشهرية، صفقات المقايضة، حصص الشراكات، وعمولات سيارات الأمانة مع دفتر حسابات «له وعليه» وتنبيهات استحقاق يومية.
+            </p>
+            <div class="token-row" aria-label="أنواع ملكية السيارات">
+              <span class="token-pill token-dark-pill">ملك المعرض</span>
+              <span class="token-pill token-dark-pill">شراكة بحصص دقيقة</span>
+              <span class="token-pill token-dark-pill">أمانة بعمولة</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Bluetooth Thermal & A4 Legal Contracts -->
+          <article class="bento-card bento-card--span-5">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+                  <polyline points="14 2 14 7 19 7"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                  <line x1="8" y1="16" x2="14" y2="16"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">03</span>
+            </div>
+            <h3 class="bento-title">طباعة بلوتوث حرارية وعقود <span class="ltr-iso">A4</span> قانونية</h3>
+            <p class="bento-desc">
+              اطبع بطاقة المواصفات وسندات العربون والقبض والدفع والأقساط مباشرة على طابعات البلوتوث (<span class="ltr-iso">58mm</span> و<span class="ltr-iso">80mm</span>) مع رمز <span class="ltr-iso">QR</span> لواتساب المعرض، وأصدر عقود بيع وشراء وأمانة وكشوف حساب <span class="ltr-iso">A4</span> ديناميكية بلا حقول فارغة وبتفقيط عربي للمبالغ.
+            </p>
+            <div class="token-row">
+              <span class="token-pill token-neutral ltr-iso">58mm / 80mm</span>
+              <span class="token-pill token-neutral ltr-iso">A4 PDF</span>
+              <span class="token-pill token-neutral">ترويسة معرضك حصراً</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Social Share Card 1080x1080 -->
+          <article class="bento-card bento-card--span-7">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="2.5"/>
+                  <circle cx="6" cy="12" r="2.5"/>
+                  <circle cx="18" cy="19" r="2.5"/>
+                  <line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/>
+                  <line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">04</span>
+            </div>
+            <h3 class="bento-title">بطاقة مشاركة احترافية <span class="ltr-iso">(1080×1080)</span> وإعلان جاهز لواتساب</h3>
+            <p class="bento-desc">
+              بضغطة واحدة، ينشئ التطبيق صورة إعلانية متناسقة بدقة عالية تحمل صورة السيارة، أبرز المواصفات، ملخص حالة الهيكل، سعر العرض المعتمد، وشعار ورقم معرضك — مع نص إعلان مرتّب جاهز للإرسال على واتساب ومنصات التواصل دون كشف سعر الشراء أو التكلفة نهائياً.
+            </p>
+            <div class="token-row">
+              <span class="token-pill token-neutral ltr-iso">1080×1080 PNG</span>
+              <span class="token-pill token-owned">سعر العرض للزبون فقط</span>
+              <span class="token-pill token-partner">نص إعلان احترافي</span>
+            </div>
+          </article>
+
+          <!-- Card 5: Dual Role Architecture -->
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="8" r="3.5"/>
+                  <path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/>
+                  <circle cx="17" cy="9" r="2.5"/>
+                  <path d="M16.5 14.2c2.8.3 5 2.2 5 5.3"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">05</span>
+            </div>
+            <h3 class="bento-title">واجهتان مستقلتان: المالك والشركاء مقابل الموظف</h3>
+            <p class="bento-desc">
+              أضف شركاءك لإدارة المعرض بالكامل، وأنشئ حسابات لموظفي المبيعات بواجهة مخصّصة ومستقلة تماماً؛ يستعرض الموظف السيارات المتاحة ويطبع بطاقة المواصفات ويشارك الإعلان مع الزبون، بينما تبقى أسعار الشراء، المصاريف، الأرباح، وكشوف الحساب محجوبة كلياً.
+            </p>
+            <div class="token-row">
+              <span class="token-pill token-owned">صلاحية المالك والشركاء</span>
+              <span class="token-pill token-consign">واجهة موظف معزولة</span>
+            </div>
+          </article>
+
+          <!-- Card 6: Security, Encrypted Backup, Lock & Sync -->
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  <circle cx="12" cy="16" r="1"/>
+                </svg>
+              </div>
+              <span class="bento-index ltr-iso">06</span>
+            </div>
+            <h3 class="bento-title">أمان وحماية متكاملة ومزامنة سحابية تلقائية</h3>
+            <p class="bento-desc">
+              تُحفظ سجلات معرضك مشفّرة بالكامل على الجهاز، مع إمكانية قفل التطبيق بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام، وأخذ نسخة احتياطية مشفّرة بكلمة مرور يختارها المالك، بالإضافة إلى مزامنة سحابية تلقائية تحافظ على توافق أجهزة المالك والشركاء والموظفين بسلاسة.
+            </p>
+            <div class="token-row">
+              <span class="token-pill token-neutral">تشفير كامل للسجلات</span>
+              <span class="token-pill token-neutral">بصمة ورمز <span class="ltr-iso">PIN</span></span>
+              <span class="token-pill token-neutral">نسخ احتياطي مشفّر</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Interactive Showcase Gallery (Dark Asphalt Band)
+         ==================================================================== -->
+    <section id="showcase" class="section-dark showcase-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow section-eyebrow--dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>معاينة حيّة من داخل التطبيق</span>
+          </div>
+          <h2 class="section-title">الواجهات والمخرجات الحقيقية</h2>
+          <p class="section-lead">
+            تصفّح لقطات حقيقية من تطبيق «تيتشر كار» ونماذج العقود والمطبوعات الفعلية الصادرة عنه. اضغط على أي معاينة لتكبيرها بكامل التفاصيل.
+          </p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="تصنيفات معاينة التطبيق والمخرجات">
+          <button type="button" role="tab" id="tab-dashboard" class="showcase-tab" data-showcase-tab="dashboard" aria-selected="true" aria-controls="panel-dashboard" tabindex="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+              <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+            </svg>
+            <span>واجهة المعرض</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-car-file" class="showcase-tab" data-showcase-tab="car-file" aria-selected="false" aria-controls="panel-car-file" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
+              <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+            </svg>
+            <span>ملف السيارة</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-contract" class="showcase-tab" data-showcase-tab="contract" aria-selected="false" aria-controls="panel-contract" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+              <polyline points="14 2 14 7 19 7"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            <span>العقد القانوني <span class="ltr-iso">A4</span></span>
+          </button>
+
+          <button type="button" role="tab" id="tab-thermal" class="showcase-tab" data-showcase-tab="thermal" aria-selected="false" aria-controls="panel-thermal" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 3 18 3 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="7" rx="1"/>
+            </svg>
+            <span>الطباعة الحرارية <span class="ltr-iso">80mm</span></span>
+          </button>
+
+          <button type="button" role="tab" id="tab-share" class="showcase-tab" data-showcase-tab="share" aria-selected="false" aria-controls="panel-share" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span>بطاقة المشاركة</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-employee" class="showcase-tab" data-showcase-tab="employee" aria-selected="false" aria-controls="panel-employee" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+              <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+            </svg>
+            <span>واجهة الموظف</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Showroom Dashboard -->
+        <div id="panel-dashboard" class="showcase-panel is-active" role="tabpanel" tabindex="0" aria-labelledby="tab-dashboard" data-showcase-panel="dashboard">
+          <div class="showcase-info">
+            <span class="showcase-tag">لوحة قيادة المالك والشركاء</span>
+            <h3>رؤية فورية لرأس المال والأرباح والتنبيهات</h3>
+            <p>
+              من اللحظة الأولى لفتح التطبيق، يضع «تيتشر كار» أمامك خلاصة واضحة لوضع معرضك: رأس المال المستثمر في السيارات، عدد السيارات المتاحة، صافي ربح الشهر، وتنبيهات الأقساط والعرابين والسيارات التي طال بقاؤها في المعرض.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>مؤشرات مالية لحظية بأرقام واضحة وتباين مريح للعين في الوضعين الفاتح والداكن.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>متابعة يومية تلقائية للأقساط المستحقة، العرابين القريبة من الانتهاء، ومواعيد الترسيم.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>وصول فوري بزر واحد لإضافة سيارة أو مصروف أو سند قبض أو دفع.</span>
+              </li>
+            </ul>
+            <div class="showcase-controls-row">
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر شاشة واجهة المعرض" data-variant-group data-variant-target="img-showcase-dashboard" data-variant-zoom="zoom-showcase-dashboard">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/dashboard-light.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الفاتح">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/dashboard-dark.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الداكن">الوضع الداكن</button>
+              </div>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-lightbox-src="assets/screens/report-a4.png" data-lightbox-caption="تقرير أداء المعرض وكشوف الشركاء A4">
+                <span>معاينة تقرير الأداء <span class="ltr-iso">A4</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-showcase-dashboard" type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/dashboard-light.png" data-lightbox-caption="واجهة المعرض الرئيسية — الوضع الفاتح" aria-label="تكبير صورة واجهة المعرض">
+              <div class="frame-phone">
+                <img id="img-showcase-dashboard" src="assets/screens/dashboard-light.png" alt="واجهة المعرض الرئيسية — الوضع الفاتح" width="360" height="780">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Car File -->
+        <div id="panel-car-file" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-car-file" data-showcase-panel="car-file" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">ملف السيارة الشامل</span>
+            <h3>المواصفات، حالة الهيكل، والمالية في مكان واحد</h3>
+            <p>
+              يجمع ملف كل سيارة أربعة تبويبات منظّمة: المواصفات الفنية، حالة القطع الـ <span class="ltr-iso">13</span>، التفصيل المالي وحصص الشراكة أو الأمانة، وسجل الحركات الكامل — مع أزرار فورية للبيع أو تسجيل مصروف أو المشاركة أو الطباعة.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>عرض واضح لسعر الشراء، مجموع المصاريف، رأس المال الفعلي، السعر المطلوب، والربح المتوقع.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>توضيح مباشر لنسب الشراكة ونصيب كل شريك، أو شروط وعمولة سيارة الأمانة.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>إجراءات سريعة من أسفل الشاشة: بيع، مصروف، مشاركة الإعلان، أو طباعة بطاقة وعقد.</span>
+              </li>
+            </ul>
+            <div class="showcase-controls-row">
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر ملف السيارة" data-variant-group data-variant-target="img-showcase-carfile" data-variant-zoom="zoom-showcase-carfile">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/car-file-light.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الفاتح">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/car-file-dark.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الداكن">الوضع الداكن</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-showcase-carfile" type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/car-file-light.png" data-lightbox-caption="ملف السيارة والتفصيل المالي — الوضع الفاتح" aria-label="تكبير صورة ملف السيارة">
+              <div class="frame-phone">
+                <img id="img-showcase-carfile" src="assets/screens/car-file-light.png" alt="ملف السيارة والتفصيل المالي — الوضع الفاتح" width="360" height="780">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Legal A4 Contract -->
+        <div id="panel-contract" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-contract" data-showcase-panel="contract" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">مطبوعات رسمية باسم معرضك حصراً</span>
+            <h3>عقود <span class="ltr-iso">A4</span> قانونية ديناميكية بلا حقول فارغة</h3>
+            <p>
+              يُنشئ التطبيق عقود بيع السيارات، إقرارات الشراء، اتفاقيات الأمانة، وكشوف الحساب بتنسيق رسمي رصين يحمل شعار وبيانات معرضك فقط — مع حذف تلقائي لأي حقل غير مُدخل، وتفقيط المبالغ بالحروف العربية، وجدول أقساط ومقايضة منظم.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>خلوّ تام من أي شعار للتطبيق؛ العقد ينتمي <span class="ltr-iso">100%</span> لمعرضك ولأطراف الصفقة.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>إدراج تلقائي لملخص حالة السيارة، المقايضة، العربون المحتسب، وجدول الأقساط الشهرية.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>بنود وشروط قابلة للتخصيص من إعدادات المعرض مع حفظ فوري كملف <span class="ltr-iso">PDF</span> للطباعة والمشاركة.</span>
+              </li>
+            </ul>
+            <div class="showcase-controls-row">
+              <div class="variant-toggle" role="group" aria-label="تبديل صفحة العقد القانوني" data-variant-group data-variant-target="img-showcase-contract" data-variant-zoom="zoom-showcase-contract">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/contract-a4-p1.png" data-variant-caption="العقد القانوني A4 — الصفحة 1: الأطراف وبيانات السيارة">الصفحة <span class="ltr-iso">1</span></button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/contract-a4-p2.png" data-variant-caption="العقد القانوني A4 — الصفحة 2: الحالة والتفقيط وجدول الأقساط">الصفحة <span class="ltr-iso">2</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-showcase-contract" type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/contract-a4-p1.png" data-lightbox-caption="العقد القانوني A4 — الصفحة 1: الأطراف وبيانات السيارة" aria-label="تكبير نموذج العقد القانوني A4">
+              <div class="frame-document">
+                <img id="img-showcase-contract" src="assets/screens/contract-a4-p1.png" alt="العقد القانوني A4 — الصفحة 1: الأطراف وبيانات السيارة">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على العقد للتكبير والقراءة</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 4: Thermal 80mm -->
+        <div id="panel-thermal" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-thermal" data-showcase-panel="thermal" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">طباعة فورية عبر البلوتوث</span>
+            <h3>بطاقات مواصفات وسندات حرارية <span class="ltr-iso">(58mm / 80mm)</span></h3>
+            <p>
+              اتصل بطابعة البلوتوث الحرارية في المعرض واطبع خلال ثوانٍ بطاقة مواصفات أنيقة تُوضع داخل السيارة أو تُسلّم للزبون، بالإضافة إلى سندات العربون، القبض، الدفع، وإيصالات الأقساط بأحرف عربية واضحة تماماً دون تقطيع.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>ترويسة واضحة بشعار معرضك واسمه ورقمه، ورمز <span class="ltr-iso">QR</span> مباشر لواتساب المعرض.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>طباعة رسومية عالية الوضوح تتفادى مشاكل الخط العربي في الطابعات الحرارية التقليدية.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>خيار فوري لمشاركة الإيصال كملف <span class="ltr-iso">PDF</span> عبر واتساب إذا لم تتوفر طابعة قريبة.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="showcase-visual">
+            <button type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/thermal-80mm.png" data-lightbox-caption="نموذج بطاقة مواصفات السيارة للطباعة الحرارية 80mm" aria-label="تكبير نموذج الطباعة الحرارية 80mm">
+              <div class="frame-thermal">
+                <img src="assets/screens/thermal-80mm.png" alt="نموذج بطاقة مواصفات السيارة للطباعة الحرارية 80mm">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الإيصال للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 5: Social Share Card -->
+        <div id="panel-share" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-share" data-showcase-panel="share" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">تسويق احترافي بلمسة واحدة</span>
+            <h3>بطاقة مشاركة مربّعة <span class="ltr-iso">(1080×1080)</span> جاهزة للنشر</h3>
+            <p>
+              حوّل بيانات أي سيارة في معرضك إلى بطاقة إعلانية متقنة تناسب حالات واتساب ومجموعات السيارات وصفحات التواصل، مرفقة بنص إعلان مرتّب ومقنع يحفظ هوية معرضك ولا يكشف أي تفاصيل مالية داخلية.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>تعرض صورة السيارة، شارة الحالة، ملخص الدهان والهيكل، العداد، الجير، الوقود، وسعر العرض.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>شريط سفلي فخم يحمل شعار واسم ورقم تواصل معرضك لجذب الاتصالات المباشرة.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>متاحة للمالك وللموظف على حد سواء باستخدام سعر العرض المعتمد للزبون فقط.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="showcase-visual">
+            <button type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/share-card.png" data-lightbox-caption="بطاقة المشاركة الاحترافية لوسائل التواصل 1080×1080" aria-label="تكبير نموذج بطاقة المشاركة">
+              <div class="frame-square">
+                <img src="assets/screens/share-card.png" alt="بطاقة المشاركة الاحترافية لوسائل التواصل 1080×1080">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على البطاقة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Panel 6: Employee View -->
+        <div id="panel-employee" class="showcase-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-employee" data-showcase-panel="employee" hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag">واجهة مبيعات معزولة بالكامل</span>
+            <h3>واجهة الموظف: كل ما يلزم للبيع دون أي كشف مالي</h3>
+            <p>
+              عند تسجيل دخول الموظف بحسابه الخاص، يفتح التطبيق بواجهة مبيعات مبسّطة وسريعة تضم فقط السيارات المتاحة أو المحجوزة مع صورها، مواصفاتها، ملخص حالتها، وسعر العرض المخصّص للزبون — مع إخفاء كامل للتكاليف والأرباح وكشوف المعرض.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>إجراءان مباشران فقط لخدمة الزبون: «اطبع المواصفات» و«شارك الإعلان».</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>صفر ظهور لسعر الشراء، المصاريف، رأس المال، أقل سعر، الشراكات، أو الأرباح.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>إمكانية إيقاف حساب أي موظف فوراً من إعدادات المالك عند الحاجة.</span>
+              </li>
+            </ul>
+            <div class="showcase-controls-row">
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر واجهة الموظف" data-variant-group data-variant-target="img-showcase-employee" data-variant-zoom="zoom-showcase-employee">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/employee-car-light.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الفاتح)">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/employee-car-dark.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الداكن)">الوضع الداكن</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button id="zoom-showcase-employee" type="button" class="showcase-zoom-trigger" data-lightbox-src="assets/screens/employee-car-light.png" data-lightbox-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الفاتح)" aria-label="تكبير صورة واجهة الموظف">
+              <div class="frame-phone">
+                <img id="img-showcase-employee" src="assets/screens/employee-car-light.png" alt="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الفاتح)" width="360" height="780">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Owner vs Employee Privacy Matrix (Warm Stone Section)
+         ==================================================================== -->
+    <section id="privacy" class="section-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow section-eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>خصوصية مالية بلا تنازلات</span>
+          </div>
+          <h2 class="section-title">واجهة المالك مقابل واجهة الموظف</h2>
+          <p class="section-lead">
+            صُمّم الفصل بين المالك والموظف من الأساس؛ فالأرقام الحساسة لا تُخفى بصرياً فحسب، بل لا تُرسَل إطلاقاً إلى هاتف الموظف، ليخدم الزبون بثقة وسرعة بينما تبقى أسرار معرضك محمية بالكامل.
+          </p>
+        </div>
+
+        <div class="privacy-summary-bar">
+          <div class="role-banner role-banner--owner">
+            <div class="role-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>واجهة المالك والشركاء</h3>
+              <p>تحكم كامل بالمعرض: إضافة وتعديل السيارات، المصاريف، الصفقات، الأقساط، الشراكات، الأمانات، التقارير، وإدارة حسابات الفريق.</p>
+            </div>
+          </div>
+
+          <div class="role-banner role-banner--employee">
+            <div class="role-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+              </svg>
+            </div>
+            <div>
+              <h3>واجهة الموظف (المبيعات)</h3>
+              <p>تصفح السيارات المتاحة والمحجوزة، الصور، المواصفات، حالة الهيكل، وسعر العرض للزبون مع الطباعة الحرارية والمشاركة فقط.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-card">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">الصلاحية والبيانات</th>
+                <th scope="col">المالك والشركاء</th>
+                <th scope="col">الموظف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">صور السيارة، المواصفات الفنية، ومخطط <span class="ltr-iso">13</span> قطعة</span>
+                  <span class="matrix-feature-sub">الماركة، السنة، العداد، الوقود، الجير، التجهيزات، وملخص الدهان والهيكل</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--allow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>عرض وتعديل كامل</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--allow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>عرض كامل</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">سعر العرض للزبون، الطباعة الحرارية، وبطاقة المشاركة</span>
+                  <span class="matrix-feature-sub">طباعة بطاقة المواصفات ومشاركة إعلان السيارة عبر واتساب</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--allow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>متاح بالكامل</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--allow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>متاح بسعر العرض فقط</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">سعر الشراء، المصاريف، ورأس المال الفعلي</span>
+                  <span class="matrix-feature-sub">تكلفة شراء السيارة وجميع مصاريف التجهيز والصيانة والترسيم</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--owner-only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالإدارة</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--blocked">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>محجوب كلياً</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">أقل سعر مسموح، الربح المتوقع، وصافي ربح الشهر</span>
+                  <span class="matrix-feature-sub">حدود التفاوض الدنيا ومؤشرات الربحية والأداء الشهري</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--owner-only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالإدارة</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--blocked">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>محجوب كلياً</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">السيارات قيد التجهيز، المباعة، والأرشيف</span>
+                  <span class="matrix-feature-sub">الموظف يرى السيارات المتاحة والمحجوزة والقادمة قريباً فقط</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--owner-only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>وصول شامل</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--blocked">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>غير مرئية</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">الشراكات، الأمانات، الصندوق، وحسابات الأشخاص</span>
+                  <span class="matrix-feature-sub">حصص الشركاء، عمولات الأمانة، الأقساط، وسجل «له وعليه»</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--owner-only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالإدارة</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--blocked">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>لا تصل لجهازه أصلاً</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="matrix-feature-title">إتمام البيع، العقود الرسمية، والنسخ الاحتياطي</span>
+                  <span class="matrix-feature-sub">توثيق الصفقات، إصدار عقود A4، وتصدير النسخ المشفّرة</span>
+                </td>
+                <td data-col-label="المالك والشركاء">
+                  <span class="status-badge status-badge--owner-only">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>متاح بالكامل</span>
+                  </span>
+                </td>
+                <td data-col-label="الموظف">
+                  <span class="status-badge status-badge--blocked">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>غير مصرّح</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Download & 3-Step Android Installation Section (Dark Asphalt Band)
+         ==================================================================== -->
+    <section id="download" class="section-dark download-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow section-eyebrow--dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>التحميل الرسمي المباشر</span>
+          </div>
+          <h2 class="section-title">حمّل «تيتشر كار» لأجهزة أندرويد</h2>
+          <p class="section-lead">
+            نسخة أندرويد رسمية ومباشرة وجاهزة للعمل داخل معرضك خلال دقائق. للحصول على مفتاح الترخيص المخصّص لمعرضك، تواصل معنا مباشرة عبر واتساب.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Executive Download Vault Card -->
+          <div class="download-vault">
+            <div class="download-vault__head">
+              <div class="download-vault__icon">
+                <img src="assets/brand/app_icon.png" alt="أيقونة تطبيق تيتشر كار" width="58" height="58">
+              </div>
+              <div>
+                <h3 class="download-vault__title">تيتشر كار لأندرويد</h3>
+                <p class="download-vault__file ltr-iso mono" data-meta="fileName">TeacherCar_v1.0.0.apk</p>
+              </div>
+            </div>
+
+            <div class="download-specs-grid">
+              <div class="spec-box">
+                <span class="spec-box__label">رقم الإصدار</span>
+                <span class="spec-box__value ltr-iso" data-meta="version">v1.0.0</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">التوافق</span>
+                <span class="spec-box__value ltr-iso" data-meta="minAndroid">Android 7.0+ (API 24)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">حجم الملف</span>
+                <span class="spec-box__value" data-meta="sizeLabel">77.4 ميجابايت</span>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span>تحميل ملف التطبيق <span class="ltr-iso">(APK)</span></span>
+              </a>
+
+              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
+                <span class="wa-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
+                    <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
+                  </svg>
+                </span>
+                <span>اطلب مفتاح ترخيص لمعرضك</span>
+                <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
+              </a>
+            </div>
+
+            <div class="checksum-box">
+              <div class="checksum-box__top">
+                <span class="checksum-box__label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                    <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+                  </svg>
+                  <span>بصمة التحقق الأمني <span class="ltr-iso">(SHA-256)</span></span>
+                </span>
+                <button type="button" class="btn-copy-pill" data-copy-sha aria-label="نسخ بصمة SHA-256">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span data-copy-label>نسخ البصمة</span>
+                </button>
+              </div>
+              <code class="checksum-box__hash mono ltr-iso" data-meta="sha256">80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b</code>
+            </div>
+          </div>
+
+          <!-- 3-Step Illustrated Installation Guide -->
+          <div class="install-card">
+            <div>
+              <h3 class="install-card__title">التثبيت والتفعيل في <span class="ltr-iso">3</span> خطوات بسيطة</h3>
+              <p class="install-card__lead">عملية مباشرة تستغرق أقل من دقيقتين على أي هاتف أو جهاز لوحي يعمل بنظام أندرويد.</p>
+            </div>
+
+            <ol class="install-steps">
+              <li class="install-step">
+                <div class="install-step__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="install-step__num">الخطوة <span class="ltr-iso">01</span></div>
+                  <h4 class="install-step__title">تحميل ملف التطبيق</h4>
+                  <p class="install-step__desc">اضغط على زر «تحميل ملف التطبيق» لحفظ حزمة التثبيت المباشرة على هاتفك الأندرويد.</p>
+                </div>
+              </li>
+
+              <li class="install-step">
+                <div class="install-step__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                    <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="install-step__num">الخطوة <span class="ltr-iso">02</span></div>
+                  <h4 class="install-step__title">السماح بالتثبيت من المتصفح</h4>
+                  <p class="install-step__desc">افتح الملف المحمّل؛ إذا طلب نظام أندرويد الإذن، فعّل خيار «السماح من هذا المصدر» مرة واحدة ثم اضغط «تثبيت».</p>
+                </div>
+              </li>
+
+              <li class="install-step">
+                <div class="install-step__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="15" r="4"/>
+                    <path d="M11 12l9-9"/>
+                    <path d="M17 6l3 3"/>
+                    <path d="M14.5 8.5l2.5 2.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="install-step__num">الخطوة <span class="ltr-iso">03</span></div>
+                  <h4 class="install-step__title">فتح التطبيق وإدخال مفتاح الترخيص</h4>
+                  <p class="install-step__desc">شغّل «تيتشر كار»، أدخل مفتاح الترخيص الخاص بمعرضك لمرة واحدة، وأضف اسم وشعار معرضك لتبدأ العمل فوراً.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Executive FAQ Accordion (Warm Stone Section)
+         ==================================================================== -->
+    <section id="faq" class="section-light">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow section-eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>إجابات واضحة ومباشرة</span>
+          </div>
+          <h2 class="section-title">الأسئلة الشائعة</h2>
+          <p class="section-lead">
+            أبرز الاستفسارات التي يطرحها أصحاب معارض السيارات قبل اعتماد «تيتشر كار» في عملهم اليومي.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span>هل يعمل التطبيق بدون إنترنت داخل المعرض؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a1" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  نعم بالكامل. يتطلب «تيتشر كار» اتصالاً بالإنترنت مرة واحدة عند تفعيل الترخيص أول مرة فقط، وبعدها يمكنك إضافة السيارات، تسجيل المصاريف والعرابين والبيوع، إصدار عقود <span class="ltr-iso">A4</span>، والطباعة عبر البلوتوث دون إنترنت نهائياً. وعند عودة الاتصال، تتزامن التعديلات تلقائياً بين أجهزة المعرض.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span>ما هي الطابعات الحرارية وعقود <span class="ltr-iso">A4</span> المدعومة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a2" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  يدعم التطبيق أغلب طابعات البلوتوث الحرارية المتوفرة في السوق بعرض ورق <span class="ltr-iso">58mm</span> و<span class="ltr-iso">80mm</span> بطباعة عربية واضحة تماماً لبطاقات المواصفات وسندات العربون والقبض والدفع والأقساط. كما يصدر عقود البيع والشراء واتفاقيات الأمانة وكشوف الحساب وتقارير الأداء بصيغة <span class="ltr-iso">A4 PDF</span> جاهزة للطباعة على أي طابعة مكتبية أو للمشاركة المباشرة.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span>كيف يعمل النظام مع الشركاء والموظفين من دون كشف الأرباح؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a3" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  يمنح التطبيق صلاحية إدارة كاملة للمالك والشركاء المعتمدين، بينما يعمل كل موظف بحساب مستقل لا يستقبل أساساً أسعار الشراء أو المصاريف أو رأس المال أو الأرباح أو حسابات الأشخاص؛ بل يرى فقط السيارات المتاحة والمحجوزة ومواصفاتها وسعر العرض المخصّص للزبون، ويمكن للمالك إيقاف حساب أي موظف بلمسة واحدة في أي وقت.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span>كيف تُحمى بيانات المعرض وهل يمكن أخذ نسخ احتياطية؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a4" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  تُحفظ جميع بيانات المعرض مشفّرة بالكامل على الجهاز، ويمكنك تفعيل قفل التطبيق بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام. كما يوفّر التطبيق تصديراً فورياً لنسخة احتياطية مشفّرة محمية بكلمة مرور تختارها بنفسك لاستعادتها بسهولة عند تبديل الهاتف، إلى جانب المزامنة السحابية التلقائية.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+              <span>كيف أحصل على مفتاح ترخيص لمعرضي؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a5" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  بعد تحميل التطبيق وتثبيته على هاتفك، تواصل معنا مباشرة عبر واتساب على الرقم <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" style="color:var(--orange-light);font-weight:700;"><span class="ltr-iso">+963 997 804 468</span></a> لتحديد خطة الترخيص المناسبة لعدد أجهزة وشركاء وموظفي معرضك، وستتلقى مفتاح التفعيل الخاص بك فوراً.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       9. Luxury Footer (Deep Tarmac)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-lockup" aria-label="العودة إلى الأعلى">
+            <img class="brand-lockup__mark" src="assets/brand/logo_mark_dark.svg" alt="" width="36" height="36">
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__name">تيتشر كار</span>
+              <span class="brand-lockup__sub">نظام إدارة معارض السيارات</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            حل متكامل لأصحاب معارض السيارات الجديدة والمستعملة: دقة في الحسابات، رصانة في العقود، وخصوصية كاملة لبيانات المعرض.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">أقسام الصفحة</h2>
+          <ul class="footer-links">
+            <li><a href="#features">المزايا الأساسية</a></li>
+            <li><a href="#showcase">الواجهات والعقود</a></li>
+            <li><a href="#privacy">المالك والموظف</a></li>
+            <li><a href="#download">التحميل والتثبيت</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-card">
+          <h2 class="footer-col-title" style="margin-bottom:0;">التراخيص والدعم المباشر</h2>
+          <p>للحصول على مفتاح ترخيص لمعرضك أو لأي استفسار قبل البدء، تواصل معنا مباشرة عبر واتساب.</p>
+          <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
+            <span style="display:inline-flex;align-items:center;gap:10px;">
+              <span class="wa-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
+                  <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
+                </svg>
+              </span>
+              <span>واتساب</span>
+            </span>
+            <span class="ltr-iso" style="font-weight:700;color:var(--ink-dark-primary);">+963 997 804 468</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-credits">
+          <span>فريق تيتشر الإبداعي</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>برمجة وتصميم: داني هيثم البيطار</span>
+        </div>
+        <div>© <span class="ltr-iso">2026</span> تيتشر كار — جميع الحقوق محفوظة</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       10. Lightbox Modal (Accessible RTL Zoom Viewer)
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <h2 id="lightbox-caption" class="lightbox__caption">معاينة مكبّرة</h2>
+        <button id="lightbox-close" type="button" class="lightbox__close" aria-label="إغلاق المعاينة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox__body">
+        <img id="lightbox-img" class="lightbox__img" src="assets/screens/dashboard-dark.png" alt="معاينة مكبّرة">
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
