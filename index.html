@@ -1,23 +1,36 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17191D">
+  <meta name="theme-color" content="#F7F6F3">
   <title>تيتشر كار — نظام إدارة معارض السيارات لأندرويد</title>
-  <meta name="description" content="تطبيق تيتشر كار لإدارة معارض السيارات الجديدة والمستعملة في سوريا: محاسبة دقيقة بالدولار والليرة، مخطط فحص 13 قطعة للدهان والهيكل، طباعة بلوتوث وعقود A4 قانونية، وعزل مالي تام للموظفين، مع عمل كامل بدون إنترنت.">
+  <meta name="description" content="تطبيق تيتشر كار لإدارة معارض السيارات الجديدة والمستعملة في سوريا: محاسبة ذكية بالدولار والليرة والأقساط، مخطط فحص 13 قطعة للدهان والهيكل، طباعة بلوتوث وعقود A4 قانونية، وعزل مالي تام للموظفين، مع عمل كامل بدون إنترنت.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SY">
   <meta property="og:title" content="تيتشر كار — نظام إدارة معارض السيارات لأندرويد">
-  <meta property="og:description" content="إدارة احترافية لمعارض السيارات الجديدة والمستعملة، محاسبة دقيقة بالدولار والليرة، طباعة حرارية وعقود A4، وعزل مالي تام للموظفين.">
+  <meta property="og:description" content="إدارة احترافية لمعارض السيارات الجديدة والمستعملة، محاسبة دقيقة بالدولار والليرة والأقساط، طباعة حرارية وعقود A4، وعزل مالي تام للموظفين.">
   <meta property="og:image" content="assets/brand/app_icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="apple-touch-icon" href="assets/brand/app_icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('teachercar_theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#17191D' : '#F7F6F3');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">الانتقال إلى المحتوى الرئيسي</a>
-  <div id="copy-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="theme-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ======================================================================
        1. Sticky Top Navigation Bar
@@ -26,7 +39,13 @@
     <div class="container">
       <div class="nav-inner">
         <a href="#top" class="brand-lockup" aria-label="تيتشر كار — الصفحة الرئيسية">
-          <img class="brand-lockup__mark" src="assets/brand/logo_mark_dark.svg" alt="" width="36" height="36">
+          <img
+            class="brand-lockup__mark"
+            src="assets/brand/logo_mark_light.svg"
+            data-brand-logo
+            alt=""
+            width="36"
+            height="36">
           <span class="brand-lockup__text">
             <span class="brand-lockup__name">تيتشر كار</span>
             <span class="brand-lockup__sub">إدارة معارض السيارات</span>
@@ -44,8 +63,32 @@
         </nav>
 
         <div class="nav-actions">
-          <a href="#download" class="btn btn-primary-dark btn-sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            id="theme-toggle-nav"
+            type="button"
+            class="theme-toggle-btn"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span data-theme-label>الوضع الداكن</span>
+          </button>
+
+          <a href="#download" class="btn btn-primary btn-sm">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
               <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
             </svg>
@@ -53,23 +96,48 @@
           </a>
         </div>
 
-        <button
-          id="nav-toggle"
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="فتح القائمة">
-          <svg id="nav-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-          <svg id="nav-icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
-          </svg>
-        </button>
+        <div class="nav-mobile-controls">
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            class="theme-toggle-btn theme-toggle-btn--icon"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الداكن">
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="فتح القائمة">
+            <svg id="nav-icon-menu" class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+            </svg>
+            <svg id="nav-icon-close" class="icon-ltr" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -82,21 +150,47 @@
         <li><a href="#faq">الأسئلة الشائعة</a></li>
       </ul>
       <div class="mobile-drawer__actions">
-        <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button
+          id="theme-toggle-drawer"
+          type="button"
+          class="theme-toggle-btn theme-toggle-btn--drawer"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="التبديل إلى الوضع الداكن">
+          <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="M4.93 4.93l1.41 1.41"/>
+            <path d="M17.66 17.66l1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="M6.34 17.66l-1.41 1.41"/>
+            <path d="M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span data-theme-label-long>التبديل إلى الوضع الداكن</span>
+        </button>
+
+        <a href="downloads/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
             <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
           <span>تحميل التطبيق لأندرويد <span class="ltr-iso">(APK)</span></span>
         </a>
-        <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
-          <span class="wa-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
-              <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
-            </svg>
+
+        <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="تواصل عبر واتساب على الرقم +963 997 804 468">
+          <span class="wa-main">
+            <span class="wa-badge" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+              </svg>
+            </span>
+            <span>تواصل عبر واتساب</span>
           </span>
-          <span>تواصل عبر واتساب</span>
           <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
         </a>
       </div>
@@ -105,13 +199,13 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         2. Hero Section (Dark Asphalt Editorial)
+         2. Hero Section (Default Warm Stone Light Mode)
          ==================================================================== -->
     <section id="top" class="hero">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="section-eyebrow section-eyebrow--dark">
+            <div class="section-eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
               <span>مصمّم خصيصاً لمعارض السيارات الحديثة في سوريا</span>
             </div>
@@ -127,73 +221,68 @@
             </p>
 
             <div class="hero-ctas">
-              <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a href="downloads/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
                 <span>تحميل التطبيق لأندرويد <span class="ltr-iso">(APK)</span></span>
               </a>
 
-              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark" aria-label="تواصل عبر واتساب للحصول على ترخيص معرضك على الرقم +963 997 804 468">
-                <span class="wa-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
-                    <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
-                  </svg>
+              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="تواصل عبر واتساب للحصول على ترخيص معرضك على الرقم +963 997 804 468">
+                <span class="wa-main">
+                  <span class="wa-badge" aria-hidden="true">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                    </svg>
+                  </span>
+                  <span>تواصل عبر واتساب</span>
                 </span>
-                <span>تواصل عبر واتساب</span>
                 <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
               </a>
             </div>
 
-            <!-- Live Release Metadata Card hydrated from downloads/release-meta.json -->
+            <!-- Clean Dealer Release Trust Card hydrated from downloads/release-meta.json -->
             <div class="hero-meta-card" aria-label="معلومات إصدار التطبيق">
               <div class="hero-meta-row">
                 <span class="meta-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/>
                     <path d="M12 12l8-4.5M12 12v10M12 12L4 7.5"/>
                   </svg>
-                  <span>الإصدار:</span>
+                  <span>الإصدار</span>
                   <strong class="ltr-iso" data-meta="version">v1.0.0</strong>
                 </span>
 
                 <span class="meta-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="6" y="3" width="12" height="18" rx="2.5"/>
-                    <line x1="10" y1="18" x2="14" y2="18"/>
-                  </svg>
-                  <span>أندرويد <span class="ltr-iso">7.0</span> فأحدث</span>
-                </span>
-
-                <span class="meta-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
                     <polyline points="14 2 14 7 19 7"/>
                   </svg>
-                  <span>الحجم:</span>
-                  <strong data-meta="sizeLabel">77.4 ميجابايت</strong>
+                  <span>الحجم</span>
+                  <strong data-meta="sizeLabel">77.5 ميجابايت</strong>
+                </span>
+
+                <span class="meta-chip">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                    <line x1="10" y1="18" x2="14" y2="18"/>
+                  </svg>
+                  <strong data-meta="minAndroid">أندرويد 7.0 فأحدث</strong>
                 </span>
               </div>
 
-              <div class="sha-pill-row">
-                <span class="sha-pill-label">
-                  <span class="ltr-iso">SHA-256:</span>
-                  <code class="sha-code mono ltr-iso" data-meta="sha256">80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b</code>
-                </span>
-                <button type="button" class="btn-copy-pill" data-copy-sha aria-label="نسخ بصمة التحقق SHA-256">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="11" height="11" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span data-copy-label>نسخ البصمة</span>
-                </button>
+              <div class="verified-strip">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>نسخة رسمية موقّعة وآمنة — تحميل مباشر من نفس الموقع</span>
               </div>
             </div>
           </div>
 
-          <!-- Handcrafted Android Device Stage -->
+          <!-- Handcrafted Android Device Stage (Defaults to Light Mode App Screen) -->
           <div class="hero-stage">
             <div class="device-stage-wrap">
               <div class="android-frame">
@@ -203,14 +292,14 @@
                     id="hero-device-zoom"
                     type="button"
                     class="showcase-zoom-trigger"
-                    data-lightbox-src="assets/screens/dashboard-dark.png"
-                    data-lightbox-caption="لوحة معرض السيارات الرئيسية — الوضع الداكن"
+                    data-lightbox-src="assets/screens/dashboard-light.png"
+                    data-lightbox-caption="لوحة معرض السيارات الرئيسية — الوضع الفاتح"
                     aria-label="تكبير معاينة شاشة التطبيق">
                     <img
                       id="hero-device-img"
                       class="android-frame__screen"
-                      src="assets/screens/dashboard-dark.png"
-                      alt="لوحة معرض السيارات الرئيسية — الوضع الداكن"
+                      src="assets/screens/dashboard-light.png"
+                      alt="لوحة معرض السيارات الرئيسية — الوضع الفاتح"
                       width="360"
                       height="780">
                   </button>
@@ -223,11 +312,21 @@
               <button type="button" class="stage-pill" data-hero-screen="carFile" aria-pressed="false">ملف السيارة</button>
               <button type="button" class="stage-pill" data-hero-screen="employee" aria-pressed="false">واجهة الموظف</button>
               <button type="button" id="hero-theme-toggle" class="stage-theme-btn" aria-pressed="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4"/>
-                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                <svg id="hero-stage-icon-moon" class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
-                <span id="hero-theme-label">الوضع الفاتح</span>
+                <svg id="hero-stage-icon-sun" class="icon-ltr" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2"/>
+                  <path d="M12 20v2"/>
+                  <path d="M4.93 4.93l1.41 1.41"/>
+                  <path d="M17.66 17.66l1.41 1.41"/>
+                  <path d="M2 12h2"/>
+                  <path d="M20 12h2"/>
+                  <path d="M6.34 17.66l-1.41 1.41"/>
+                  <path d="M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span id="hero-theme-label">الوضع الداكن</span>
               </button>
             </div>
           </div>
@@ -243,11 +342,13 @@
         <div class="pillars-grid">
           <div class="pillar-item">
             <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
-                <rect x="3" y="14" width="18" height="5" rx="1.5"/>
-                <circle cx="7.5" cy="16.5" r="1"/>
-                <circle cx="16.5" cy="16.5" r="1"/>
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+                <path d="M3 11h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>
+                <path d="M5.5 18v2"/>
+                <path d="M18.5 18v2"/>
+                <circle cx="7.5" cy="14.5" r="1"/>
+                <circle cx="16.5" cy="14.5" r="1"/>
               </svg>
             </div>
             <div>
@@ -258,11 +359,14 @@
 
           <div class="pillar-item">
             <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12.55a11 11 0 0 1 14 0"/>
-                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-                <circle cx="12" cy="19.5" r="1"/>
-                <line x1="3" y1="3" x2="21" y2="21"/>
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="2" x2="22" y2="22"/>
+                <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+                <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+                <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+                <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+                <path d="M5 13a10 10 0 0 1 5.24-2.76"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
               </svg>
             </div>
             <div>
@@ -273,9 +377,9 @@
 
           <div class="pillar-item">
             <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
-                <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+                <path d="M9 12l2 2 4-4"/>
               </svg>
             </div>
             <div>
@@ -286,7 +390,7 @@
 
           <div class="pillar-item">
             <div class="pillar-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 6 3 18 3 18 9"/>
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
                 <rect x="6" y="14" width="12" height="7" rx="1"/>
@@ -302,12 +406,12 @@
     </section>
 
     <!-- ====================================================================
-         4. Core Capabilities Bento Grid (Warm Stone Section)
+         4. Core Capabilities Bento Grid (Warm Stone Canvas)
          ==================================================================== -->
-    <section id="features" class="section-light">
+    <section id="features" class="section-canvas">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow section-eyebrow--light">
+          <div class="section-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>قدرات تشغيلية متكاملة</span>
           </div>
@@ -322,10 +426,13 @@
           <article class="bento-card bento-card--span-7">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
-                  <rect x="3" y="14" width="18" height="5" rx="1.5"/>
-                  <line x1="7" y1="4" x2="17" y2="4"/>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+                  <path d="M3 11h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>
+                  <path d="M5.5 18v2"/>
+                  <path d="M18.5 18v2"/>
+                  <circle cx="7.5" cy="14.5" r="1"/>
+                  <circle cx="16.5" cy="14.5" r="1"/>
                 </svg>
               </div>
               <span class="bento-index ltr-iso">01</span>
@@ -343,26 +450,29 @@
             </div>
           </article>
 
-          <!-- Card 2: Exact Accounting -->
-          <article class="bento-card bento-card--span-5 bento-card--asphalt">
+          <!-- Card 2: Exact & Smart Installment Accounting -->
+          <article class="bento-card bento-card--span-5 bento-card--featured">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="6" width="18" height="13" rx="2"/>
-                  <path d="M16 12.5h2"/>
-                  <path d="M3 10h18"/>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                  <path d="M21 12h-4a2 2 0 0 0 0 4h4"/>
                 </svg>
               </div>
               <span class="bento-index ltr-iso">02</span>
             </div>
-            <h3 class="bento-title">محاسبة دقيقة بالدولار والليرة السورية</h3>
+            <h3 class="bento-title">محاسبة دقيقة بالدولار والليرة السورية والتقسيط</h3>
             <p class="bento-desc">
-              احسب رأس المال الفعلي لكل سيارة تلقائياً مع مصاريفها، وتابع العربون، الدفعات والأقساط الشهرية، صفقات المقايضة، حصص الشراكات، وعمولات سيارات الأمانة مع دفتر حسابات «له وعليه» وتنبيهات استحقاق يومية.
+              احسب رأس المال الفعلي لكل سيارة تلقائياً مع مصاريفها، وتابع العربون، صفقات المقايضة، حصص الشراكات، وعمولات سيارات الأمانة مع دفتر حسابات «له وعليه» وتنبيهات استحقاق يومية.
             </p>
-            <div class="token-row" aria-label="أنواع ملكية السيارات">
-              <span class="token-pill token-dark-pill">ملك المعرض</span>
-              <span class="token-pill token-dark-pill">شراكة بحصص دقيقة</span>
-              <span class="token-pill token-dark-pill">أمانة بعمولة</span>
+            <p class="bento-callout">
+              محاسبة ذكية للتقسيط: احتساب الربح المقبوض فعلياً بعد استرداد رأس المال، وفصله بوضوح عن الربح المؤجّل بالأقساط.
+            </p>
+            <div class="token-row" aria-label="أنواع ملكية السيارات ومحاسبة الأقساط">
+              <span class="token-pill token-owned">ملك المعرض</span>
+              <span class="token-pill token-partner">شراكة بحصص دقيقة</span>
+              <span class="token-pill token-consign">أمانة بعمولة</span>
+              <span class="token-pill token-accent">ربح مقبوض ومؤجّل</span>
             </div>
           </article>
 
@@ -370,7 +480,7 @@
           <article class="bento-card bento-card--span-5">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
                   <polyline points="14 2 14 7 19 7"/>
                   <line x1="8" y1="12" x2="16" y2="12"/>
@@ -394,7 +504,7 @@
           <article class="bento-card bento-card--span-7">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="18" cy="5" r="2.5"/>
                   <circle cx="6" cy="12" r="2.5"/>
                   <circle cx="18" cy="19" r="2.5"/>
@@ -419,7 +529,7 @@
           <article class="bento-card bento-card--span-6">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="9" cy="8" r="3.5"/>
                   <path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/>
                   <circle cx="17" cy="9" r="2.5"/>
@@ -438,26 +548,26 @@
             </div>
           </article>
 
-          <!-- Card 6: Security, Encrypted Backup, Lock & Sync -->
+          <!-- Card 6: Security, Self-Service Password, Encrypted Backup & Remote License Support -->
           <article class="bento-card bento-card--span-6">
             <div class="bento-card__top">
               <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="5" y="11" width="14" height="10" rx="2"/>
                   <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-                  <circle cx="12" cy="16" r="1"/>
+                  <circle cx="12" cy="16" r="1.1" fill="currentColor" stroke="none"/>
                 </svg>
               </div>
               <span class="bento-index ltr-iso">06</span>
             </div>
-            <h3 class="bento-title">أمان وحماية متكاملة ومزامنة سحابية تلقائية</h3>
+            <h3 class="bento-title">أمان متكامل، تحكّم ذاتي بكلمة المرور، ودعم فوري للترخيص</h3>
             <p class="bento-desc">
-              تُحفظ سجلات معرضك مشفّرة بالكامل على الجهاز، مع إمكانية قفل التطبيق بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام، وأخذ نسخة احتياطية مشفّرة بكلمة مرور يختارها المالك، بالإضافة إلى مزامنة سحابية تلقائية تحافظ على توافق أجهزة المالك والشركاء والموظفين بسلاسة.
+              تُحفظ سجلات معرضك مشفّرة بالكامل مع قفل بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام، وتغيير كلمة مرور حسابك ذاتياً من داخل التطبيق في أي وقت. كما يتيح لك النسخ الاحتياطي المشفّر والمزامنة التلقائية، مع تفعيل وتجديد وترقية ترخيص معرضك عن بُعد بسهولة دون فقدان أي بيانات.
             </p>
             <div class="token-row">
-              <span class="token-pill token-neutral">تشفير كامل للسجلات</span>
+              <span class="token-pill token-neutral">تغيير كلمة المرور ذاتياً</span>
               <span class="token-pill token-neutral">بصمة ورمز <span class="ltr-iso">PIN</span></span>
-              <span class="token-pill token-neutral">نسخ احتياطي مشفّر</span>
+              <span class="token-pill token-neutral">دعم وتجديد عن بُعد</span>
             </div>
           </article>
         </div>
@@ -465,12 +575,12 @@
     </section>
 
     <!-- ====================================================================
-         5. Interactive Showcase Gallery (Dark Asphalt Band)
+         5. Interactive Showcase Gallery (Surface Band — Light Mode Default Screens)
          ==================================================================== -->
-    <section id="showcase" class="section-dark showcase-section">
+    <section id="showcase" class="section-surface showcase-section">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow section-eyebrow--dark">
+          <div class="section-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>معاينة حيّة من داخل التطبيق</span>
           </div>
@@ -482,7 +592,7 @@
 
         <div class="showcase-tabs" role="tablist" aria-label="تصنيفات معاينة التطبيق والمخرجات">
           <button type="button" role="tab" id="tab-dashboard" class="showcase-tab" data-showcase-tab="dashboard" aria-selected="true" aria-controls="panel-dashboard" tabindex="0">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="8" height="8" rx="1.5"/>
               <rect x="13" y="3" width="8" height="5" rx="1.5"/>
               <rect x="13" y="10" width="8" height="11" rx="1.5"/>
@@ -492,15 +602,17 @@
           </button>
 
           <button type="button" role="tab" id="tab-car-file" class="showcase-tab" data-showcase-tab="car-file" aria-selected="false" aria-controls="panel-car-file" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 14l1.6-4.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 14"/>
-              <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+              <path d="M3 11h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/>
+              <path d="M5.5 18v2"/>
+              <path d="M18.5 18v2"/>
             </svg>
             <span>ملف السيارة</span>
           </button>
 
           <button type="button" role="tab" id="tab-contract" class="showcase-tab" data-showcase-tab="contract" aria-selected="false" aria-controls="panel-contract" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
               <polyline points="14 2 14 7 19 7"/>
               <line x1="8" y1="13" x2="16" y2="13"/>
@@ -510,7 +622,7 @@
           </button>
 
           <button type="button" role="tab" id="tab-thermal" class="showcase-tab" data-showcase-tab="thermal" aria-selected="false" aria-controls="panel-thermal" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 6 3 18 3 18 9"/>
               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
               <rect x="6" y="14" width="12" height="7" rx="1"/>
@@ -519,7 +631,7 @@
           </button>
 
           <button type="button" role="tab" id="tab-share" class="showcase-tab" data-showcase-tab="share" aria-selected="false" aria-controls="panel-share" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3"/>
               <circle cx="8.5" cy="8.5" r="1.5"/>
               <path d="M21 15l-5-5L5 21"/>
@@ -528,9 +640,9 @@
           </button>
 
           <button type="button" role="tab" id="tab-employee" class="showcase-tab" data-showcase-tab="employee" aria-selected="false" aria-controls="panel-employee" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
-              <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+              <path d="M9 12l2 2 4-4"/>
             </svg>
             <span>واجهة الموظف</span>
           </button>
@@ -540,30 +652,30 @@
         <div id="panel-dashboard" class="showcase-panel is-active" role="tabpanel" tabindex="0" aria-labelledby="tab-dashboard" data-showcase-panel="dashboard">
           <div class="showcase-info">
             <span class="showcase-tag">لوحة قيادة المالك والشركاء</span>
-            <h3>رؤية فورية لرأس المال والأرباح والتنبيهات</h3>
+            <h3>رؤية فورية لرأس المال والأرباح المقبوضة والتنبيهات</h3>
             <p>
-              من اللحظة الأولى لفتح التطبيق، يضع «تيتشر كار» أمامك خلاصة واضحة لوضع معرضك: رأس المال المستثمر في السيارات، عدد السيارات المتاحة، صافي ربح الشهر، وتنبيهات الأقساط والعرابين والسيارات التي طال بقاؤها في المعرض.
+              من اللحظة الأولى لفتح التطبيق، يضع «تيتشر كار» أمامك خلاصة واضحة لوضع معرضك: رأس المال المستثمر في السيارات، عدد السيارات المتاحة، الربح المقبوض فعلياً هذا الشهر مع فصل واضح للربح المؤجّل بالأقساط، وتنبيهات الأقساط والعرابين اليومية.
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>مؤشرات مالية لحظية بأرقام واضحة وتباين مريح للعين في الوضعين الفاتح والداكن.</span>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>يفتح التطبيق افتراضياً بالوضع الفاتح المريح مع إمكانية التبديل للوضع الداكن في أي وقت.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>متابعة يومية تلقائية للأقساط المستحقة، العرابين القريبة من الانتهاء، ومواعيد الترسيم.</span>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>احتساب دقيق للربح المقبوض بعد استرداد رأس المال، دون تضخيم أرباح الشهر بأقساط لم تُقبض بعد.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>وصول فوري بزر واحد لإضافة سيارة أو مصروف أو سند قبض أو دفع.</span>
               </li>
             </ul>
             <div class="showcase-controls-row">
-              <div class="variant-toggle" role="group" aria-label="تبديل مظهر شاشة واجهة المعرض" data-variant-group data-variant-target="img-showcase-dashboard" data-variant-zoom="zoom-showcase-dashboard">
-                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/dashboard-light.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الفاتح">الوضع الفاتح</button>
-                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/dashboard-dark.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الداكن">الوضع الداكن</button>
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر شاشة واجهة المعرض" data-variant-group data-theme-sync="screen" data-variant-target="img-showcase-dashboard" data-variant-zoom="zoom-showcase-dashboard">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="assets/screens/dashboard-light.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الفاتح">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="assets/screens/dashboard-dark.png" data-variant-caption="واجهة المعرض الرئيسية — الوضع الداكن">الوضع الداكن</button>
               </div>
-              <button type="button" class="btn btn-outline-dark btn-sm" data-lightbox-src="assets/screens/report-a4.png" data-lightbox-caption="تقرير أداء المعرض وكشوف الشركاء A4">
+              <button type="button" class="btn btn-outline btn-sm" data-lightbox-src="assets/screens/report-a4.png" data-lightbox-caption="تقرير أداء المعرض وكشوف الشركاء A4">
                 <span>معاينة تقرير الأداء <span class="ltr-iso">A4</span></span>
               </button>
             </div>
@@ -576,7 +688,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -593,26 +705,26 @@
             <span class="showcase-tag">ملف السيارة الشامل</span>
             <h3>المواصفات، حالة الهيكل، والمالية في مكان واحد</h3>
             <p>
-              يجمع ملف كل سيارة أربعة تبويبات منظّمة: المواصفات الفنية، حالة القطع الـ <span class="ltr-iso">13</span>، التفصيل المالي وحصص الشراكة أو الأمانة، وسجل الحركات الكامل — مع أزرار فورية للبيع أو تسجيل مصروف أو المشاركة أو الطباعة.
+              يجمع ملف كل سيارة أربعة تبويبات منظّمة: المواصفات الفنية، حالة القطع الـ <span class="ltr-iso">13</span>، التفصيل المالي وحصص الشراكة أو الأمانة ومتابعة استرداد رأس المال في صفقات التقسيط، وسجل الحركات الكامل.
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>عرض واضح لسعر الشراء، مجموع المصاريف، رأس المال الفعلي، السعر المطلوب، والربح المتوقع.</span>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>عرض واضح لسعر الشراء، مجموع المصاريف، رأس المال الفعلي، الربح المقبوض، والربح المؤجّل بالأقساط.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>توضيح مباشر لنسب الشراكة ونصيب كل شريك، أو شروط وعمولة سيارة الأمانة.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>إجراءات سريعة من أسفل الشاشة: بيع، مصروف، مشاركة الإعلان، أو طباعة بطاقة وعقد.</span>
               </li>
             </ul>
             <div class="showcase-controls-row">
-              <div class="variant-toggle" role="group" aria-label="تبديل مظهر ملف السيارة" data-variant-group data-variant-target="img-showcase-carfile" data-variant-zoom="zoom-showcase-carfile">
-                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/car-file-light.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الفاتح">الوضع الفاتح</button>
-                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/car-file-dark.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الداكن">الوضع الداكن</button>
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر ملف السيارة" data-variant-group data-theme-sync="screen" data-variant-target="img-showcase-carfile" data-variant-zoom="zoom-showcase-carfile">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="assets/screens/car-file-light.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الفاتح">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="assets/screens/car-file-dark.png" data-variant-caption="ملف السيارة والتفصيل المالي — الوضع الداكن">الوضع الداكن</button>
               </div>
             </div>
           </div>
@@ -624,7 +736,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -645,15 +757,15 @@
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>خلوّ تام من أي شعار للتطبيق؛ العقد ينتمي <span class="ltr-iso">100%</span> لمعرضك ولأطراف الصفقة.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>إدراج تلقائي لملخص حالة السيارة، المقايضة، العربون المحتسب، وجدول الأقساط الشهرية.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>بنود وشروط قابلة للتخصيص من إعدادات المعرض مع حفظ فوري كملف <span class="ltr-iso">PDF</span> للطباعة والمشاركة.</span>
               </li>
             </ul>
@@ -672,7 +784,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -693,15 +805,15 @@
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>ترويسة واضحة بشعار معرضك واسمه ورقمه، ورمز <span class="ltr-iso">QR</span> مباشر لواتساب المعرض.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>طباعة رسومية عالية الوضوح تتفادى مشاكل الخط العربي في الطابعات الحرارية التقليدية.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>خيار فوري لمشاركة الإيصال كملف <span class="ltr-iso">PDF</span> عبر واتساب إذا لم تتوفر طابعة قريبة.</span>
               </li>
             </ul>
@@ -714,7 +826,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -735,15 +847,15 @@
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>تعرض صورة السيارة، شارة الحالة، ملخص الدهان والهيكل، العداد، الجير، الوقود، وسعر العرض.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>شريط سفلي فخم يحمل شعار واسم ورقم تواصل معرضك لجذب الاتصالات المباشرة.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>متاحة للمالك وللموظف على حد سواء باستخدام سعر العرض المعتمد للزبون فقط.</span>
               </li>
             </ul>
@@ -756,7 +868,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -777,22 +889,22 @@
             </p>
             <ul class="showcase-bullets">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>إجراءان مباشران فقط لخدمة الزبون: «اطبع المواصفات» و«شارك الإعلان».</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>صفر ظهور لسعر الشراء، المصاريف، رأس المال، أقل سعر، الشراكات، أو الأرباح.</span>
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>إمكانية إيقاف حساب أي موظف فوراً من إعدادات المالك عند الحاجة.</span>
               </li>
             </ul>
             <div class="showcase-controls-row">
-              <div class="variant-toggle" role="group" aria-label="تبديل مظهر واجهة الموظف" data-variant-group data-variant-target="img-showcase-employee" data-variant-zoom="zoom-showcase-employee">
-                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-src="assets/screens/employee-car-light.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الفاتح)">الوضع الفاتح</button>
-                <button type="button" class="variant-btn" aria-pressed="false" data-variant-src="assets/screens/employee-car-dark.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الداكن)">الوضع الداكن</button>
+              <div class="variant-toggle" role="group" aria-label="تبديل مظهر واجهة الموظف" data-variant-group data-theme-sync="screen" data-variant-target="img-showcase-employee" data-variant-zoom="zoom-showcase-employee">
+                <button type="button" class="variant-btn is-active" aria-pressed="true" data-variant-mode="light" data-variant-src="assets/screens/employee-car-light.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الفاتح)">الوضع الفاتح</button>
+                <button type="button" class="variant-btn" aria-pressed="false" data-variant-mode="dark" data-variant-src="assets/screens/employee-car-dark.png" data-variant-caption="واجهة الموظف — عرض السيارة والمواصفات فقط (الوضع الداكن)">الوضع الداكن</button>
               </div>
             </div>
           </div>
@@ -804,7 +916,7 @@
               </div>
             </button>
             <span class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -818,12 +930,12 @@
     </section>
 
     <!-- ====================================================================
-         6. Owner vs Employee Privacy Matrix (Warm Stone Section)
+         6. Owner vs Employee Privacy Matrix (Warm Stone Canvas)
          ==================================================================== -->
-    <section id="privacy" class="section-light">
+    <section id="privacy" class="section-canvas">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow section-eyebrow--light">
+          <div class="section-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>خصوصية مالية بلا تنازلات</span>
           </div>
@@ -836,9 +948,9 @@
         <div class="privacy-summary-bar">
           <div class="role-banner role-banner--owner">
             <div class="role-banner__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
-                <circle cx="12" cy="11" r="2"/>
+                <path d="M9 12l2 2 4-4"/>
               </svg>
             </div>
             <div>
@@ -849,7 +961,7 @@
 
           <div class="role-banner role-banner--employee">
             <div class="role-banner__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="8" r="3.5"/>
                 <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
               </svg>
@@ -878,13 +990,13 @@
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--allow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>عرض وتعديل كامل</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--allow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>عرض كامل</span>
                   </span>
                 </td>
@@ -897,13 +1009,13 @@
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--allow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>متاح بالكامل</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--allow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>متاح بسعر العرض فقط</span>
                   </span>
                 </td>
@@ -916,13 +1028,13 @@
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--owner-only">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>خاص بالإدارة</span>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالمالك والشركاء</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--blocked">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <span>محجوب كلياً</span>
                   </span>
                 </td>
@@ -930,18 +1042,18 @@
 
               <tr>
                 <td>
-                  <span class="matrix-feature-title">أقل سعر مسموح، الربح المتوقع، وصافي ربح الشهر</span>
+                  <span class="matrix-feature-title">أقل سعر مسموح، الربح المقبوض، والربح المؤجّل بالأقساط</span>
                   <span class="matrix-feature-sub">حدود التفاوض الدنيا ومؤشرات الربحية والأداء الشهري</span>
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--owner-only">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>خاص بالإدارة</span>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالمالك والشركاء</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--blocked">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <span>محجوب كلياً</span>
                   </span>
                 </td>
@@ -954,13 +1066,13 @@
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--owner-only">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>وصول شامل</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--blocked">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <span>غير مرئية</span>
                   </span>
                 </td>
@@ -973,13 +1085,13 @@
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--owner-only">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>خاص بالإدارة</span>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>خاص بالمالك والشركاء</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--blocked">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <span>لا تصل لجهازه أصلاً</span>
                   </span>
                 </td>
@@ -988,17 +1100,17 @@
               <tr>
                 <td>
                   <span class="matrix-feature-title">إتمام البيع، العقود الرسمية، والنسخ الاحتياطي</span>
-                  <span class="matrix-feature-sub">توثيق الصفقات، إصدار عقود A4، وتصدير النسخ المشفّرة</span>
+                  <span class="matrix-feature-sub">توثيق الصفقات، إصدار عقود <span class="ltr-iso">A4</span>، وتصدير النسخ المشفّرة</span>
                 </td>
                 <td data-col-label="المالك والشركاء">
                   <span class="status-badge status-badge--owner-only">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>متاح بالكامل</span>
                   </span>
                 </td>
                 <td data-col-label="الموظف">
                   <span class="status-badge status-badge--blocked">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <span>غير مصرّح</span>
                   </span>
                 </td>
@@ -1010,12 +1122,12 @@
     </section>
 
     <!-- ====================================================================
-         7. Download & 3-Step Android Installation Section (Dark Asphalt Band)
+         7. Download & 3-Step Android Installation Section (Surface Band)
          ==================================================================== -->
-    <section id="download" class="section-dark download-section">
+    <section id="download" class="section-surface download-section">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow section-eyebrow--dark">
+          <div class="section-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>التحميل الرسمي المباشر</span>
           </div>
@@ -1040,58 +1152,57 @@
 
             <div class="download-specs-grid">
               <div class="spec-box">
-                <span class="spec-box__label">رقم الإصدار</span>
+                <span class="spec-box__label">الإصدار</span>
                 <span class="spec-box__value ltr-iso" data-meta="version">v1.0.0</span>
               </div>
               <div class="spec-box">
-                <span class="spec-box__label">التوافق</span>
-                <span class="spec-box__value ltr-iso" data-meta="minAndroid">Android 7.0+ (API 24)</span>
+                <span class="spec-box__label">الحجم</span>
+                <span class="spec-box__value" data-meta="sizeLabel">77.5 ميجابايت</span>
               </div>
               <div class="spec-box">
-                <span class="spec-box__label">حجم الملف</span>
-                <span class="spec-box__value" data-meta="sizeLabel">77.4 ميجابايت</span>
+                <span class="spec-box__label">التوافق</span>
+                <span class="spec-box__value" data-meta="minAndroid">أندرويد 7.0 فأحدث</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">حالة النسخة</span>
+                <span class="spec-box__value spec-box__value--verified">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                  <span>رسمية موقّعة وآمنة</span>
+                </span>
               </div>
             </div>
 
             <div class="download-actions">
-              <a href="https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary-dark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a href="downloads/TeacherCar_v1.0.0.apk" download="TeacherCar_v1.0.0.apk" data-apk-link class="btn btn-primary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
                 <span>تحميل ملف التطبيق <span class="ltr-iso">(APK)</span></span>
               </a>
 
-              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
-                <span class="wa-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
-                    <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
-                  </svg>
+              <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="اطلب مفتاح ترخيص لمعرضك عبر واتساب على الرقم +963 997 804 468">
+                <span class="wa-main">
+                  <span class="wa-badge" aria-hidden="true">
+                    <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                    </svg>
+                  </span>
+                  <span>اطلب مفتاح ترخيص لمعرضك</span>
                 </span>
-                <span>اطلب مفتاح ترخيص لمعرضك</span>
                 <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
               </a>
             </div>
 
-            <div class="checksum-box">
-              <div class="checksum-box__top">
-                <span class="checksum-box__label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
-                    <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
-                  </svg>
-                  <span>بصمة التحقق الأمني <span class="ltr-iso">(SHA-256)</span></span>
-                </span>
-                <button type="button" class="btn-copy-pill" data-copy-sha aria-label="نسخ بصمة SHA-256">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="11" height="11" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                  <span data-copy-label>نسخ البصمة</span>
-                </button>
-              </div>
-              <code class="checksum-box__hash mono ltr-iso" data-meta="sha256">80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b</code>
+            <div class="download-note">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span>ملف التثبيت رسمي وموقّع إلكترونياً ويُحمَّل مباشرة من هذا الموقع دون تحويلات خارجية أو إعلانات.</span>
             </div>
           </div>
 
@@ -1105,8 +1216,8 @@
             <ol class="install-steps">
               <li class="install-step">
                 <div class="install-step__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
                     <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                   </svg>
                 </div>
@@ -1119,9 +1230,9 @@
 
               <li class="install-step">
                 <div class="install-step__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
-                    <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+                    <path d="M9 12l2 2 4-4"/>
                   </svg>
                 </div>
                 <div>
@@ -1133,11 +1244,11 @@
 
               <li class="install-step">
                 <div class="install-step__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="8" cy="15" r="4"/>
-                    <path d="M11 12l9-9"/>
-                    <path d="M17 6l3 3"/>
-                    <path d="M14.5 8.5l2.5 2.5"/>
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7.5" cy="15.5" r="4"/>
+                    <path d="M10.4 12.6L19.5 3.5"/>
+                    <path d="M16.5 6.5l3 3"/>
+                    <path d="M14 9l2.5 2.5"/>
                   </svg>
                 </div>
                 <div>
@@ -1153,12 +1264,12 @@
     </section>
 
     <!-- ====================================================================
-         8. Executive FAQ Accordion (Warm Stone Section)
+         8. Executive FAQ Accordion (Warm Stone Canvas)
          ==================================================================== -->
-    <section id="faq" class="section-light">
+    <section id="faq" class="section-canvas">
       <div class="container">
         <div class="section-header section-header--center">
-          <div class="section-eyebrow section-eyebrow--light">
+          <div class="section-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>إجابات واضحة ومباشرة</span>
           </div>
@@ -1173,7 +1284,7 @@
             <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
               <span>هل يعمل التطبيق بدون إنترنت داخل المعرض؟</span>
               <span class="faq-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <line x1="12" y1="5" x2="12" y2="19"/>
                   <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -1190,15 +1301,34 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
-              <span>ما هي الطابعات الحرارية وعقود <span class="ltr-iso">A4</span> المدعومة؟</span>
+              <span>كيف يحتسب التطبيق أرباح البيع بالتقسيط؟</span>
               <span class="faq-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <line x1="12" y1="5" x2="12" y2="19"/>
                   <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
               </span>
             </button>
             <div id="faq-a2" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  يعتمد «تيتشر كار» محاسبة ذكية للتقسيط تقوم على استرداد رأس المال أولاً: فلا يُضاف الربح إلى ربح الشهر الفعلي إلا بعد استرداد كامل رأس مال السيارة من الدفعة الأولى والأقساط المقبوضة فعلياً، مع فصل الربح المقبوض بوضوح عن الربح المؤجّل بالأقساط في لوحة المعرض وملف السيارة وتقارير الأداء.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span>ما هي الطابعات الحرارية وعقود <span class="ltr-iso">A4</span> المدعومة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a3" class="faq-answer-wrap">
               <div class="faq-answer-inner">
                 <p class="faq-answer">
                   يدعم التطبيق أغلب طابعات البلوتوث الحرارية المتوفرة في السوق بعرض ورق <span class="ltr-iso">58mm</span> و<span class="ltr-iso">80mm</span> بطباعة عربية واضحة تماماً لبطاقات المواصفات وسندات العربون والقبض والدفع والأقساط. كما يصدر عقود البيع والشراء واتفاقيات الأمانة وكشوف الحساب وتقارير الأداء بصيغة <span class="ltr-iso">A4 PDF</span> جاهزة للطباعة على أي طابعة مكتبية أو للمشاركة المباشرة.
@@ -1208,16 +1338,16 @@
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
               <span>كيف يعمل النظام مع الشركاء والموظفين من دون كشف الأرباح؟</span>
               <span class="faq-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <line x1="12" y1="5" x2="12" y2="19"/>
                   <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
               </span>
             </button>
-            <div id="faq-a3" class="faq-answer-wrap">
+            <div id="faq-a4" class="faq-answer-wrap">
               <div class="faq-answer-inner">
                 <p class="faq-answer">
                   يمنح التطبيق صلاحية إدارة كاملة للمالك والشركاء المعتمدين، بينما يعمل كل موظف بحساب مستقل لا يستقبل أساساً أسعار الشراء أو المصاريف أو رأس المال أو الأرباح أو حسابات الأشخاص؛ بل يرى فقط السيارات المتاحة والمحجوزة ومواصفاتها وسعر العرض المخصّص للزبون، ويمكن للمالك إيقاف حساب أي موظف بلمسة واحدة في أي وقت.
@@ -1227,29 +1357,10 @@
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
-              <span>كيف تُحمى بيانات المعرض وهل يمكن أخذ نسخ احتياطية؟</span>
-              <span class="faq-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                  <line x1="12" y1="5" x2="12" y2="19"/>
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                </svg>
-              </span>
-            </button>
-            <div id="faq-a4" class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <p class="faq-answer">
-                  تُحفظ جميع بيانات المعرض مشفّرة بالكامل على الجهاز، ويمكنك تفعيل قفل التطبيق بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام. كما يوفّر التطبيق تصديراً فورياً لنسخة احتياطية مشفّرة محمية بكلمة مرور تختارها بنفسك لاستعادتها بسهولة عند تبديل الهاتف، إلى جانب المزامنة السحابية التلقائية.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
-              <span>كيف أحصل على مفتاح ترخيص لمعرضي؟</span>
+              <span>كيف تُحمى بيانات المعرض وهل يمكنني تغيير كلمة المرور أو أخذ نسخة احتياطية؟</span>
               <span class="faq-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <line x1="12" y1="5" x2="12" y2="19"/>
                   <line x1="5" y1="12" x2="19" y2="12"/>
                 </svg>
@@ -1258,7 +1369,26 @@
             <div id="faq-a5" class="faq-answer-wrap">
               <div class="faq-answer-inner">
                 <p class="faq-answer">
-                  بعد تحميل التطبيق وتثبيته على هاتفك، تواصل معنا مباشرة عبر واتساب على الرقم <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" style="color:var(--orange-light);font-weight:700;"><span class="ltr-iso">+963 997 804 468</span></a> لتحديد خطة الترخيص المناسبة لعدد أجهزة وشركاء وموظفي معرضك، وستتلقى مفتاح التفعيل الخاص بك فوراً.
+                  تُحفظ جميع بيانات المعرض مشفّرة بالكامل على الجهاز، ويمكنك تفعيل قفل التطبيق بالبصمة ورمز <span class="ltr-iso">PIN</span> من <span class="ltr-iso">5</span> أرقام، وتغيير كلمة مرور حسابك بنفسك من إعدادات الأمان في أي وقت. كما يوفّر التطبيق تصديراً فورياً لنسخة احتياطية مشفّرة لاستعادتها عند تبديل الهاتف، إلى جانب المزامنة السحابية التلقائية.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a6">
+              <span>كيف أحصل على مفتاح ترخيص لمعرضي أو أجدّد اشتراكي؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a6" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer">
+                  بعد تحميل التطبيق وتثبيته على هاتفك، تواصل معنا مباشرة عبر واتساب على الرقم <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="faq-inline-link"><span class="ltr-iso">+963 997 804 468</span></a> لاختيار الخطة المناسبة لعدد أجهزة وشركاء وموظفي معرضك، وستتلقى مفتاح التفعيل فوراً؛ كما يتم التجديد أو إضافة مقاعد جديدة عن بُعد بكل سلاسة مع الحفاظ الكامل على سجلات معرضك.
                 </p>
               </div>
             </div>
@@ -1269,21 +1399,27 @@
   </main>
 
   <!-- ======================================================================
-       9. Luxury Footer (Deep Tarmac)
+       9. Executive Footer (Warm Architectural Light Default / Deep Tarmac Dark)
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
           <a href="#top" class="brand-lockup" aria-label="العودة إلى الأعلى">
-            <img class="brand-lockup__mark" src="assets/brand/logo_mark_dark.svg" alt="" width="36" height="36">
+            <img
+              class="brand-lockup__mark"
+              src="assets/brand/logo_mark_light.svg"
+              data-brand-logo
+              alt=""
+              width="36"
+              height="36">
             <span class="brand-lockup__text">
               <span class="brand-lockup__name">تيتشر كار</span>
               <span class="brand-lockup__sub">نظام إدارة معارض السيارات</span>
             </span>
           </a>
           <p class="footer-tagline">
-            حل متكامل لأصحاب معارض السيارات الجديدة والمستعملة: دقة في الحسابات، رصانة في العقود، وخصوصية كاملة لبيانات المعرض.
+            حل متكامل لأصحاب معارض السيارات الجديدة والمستعملة: دقة في الحسابات والأقساط، رصانة في العقود، وخصوصية كاملة لبيانات المعرض.
           </p>
         </div>
 
@@ -1299,19 +1435,18 @@
         </div>
 
         <div class="footer-contact-card">
-          <h2 class="footer-col-title" style="margin-bottom:0;">التراخيص والدعم المباشر</h2>
+          <h2 class="footer-col-title">التراخيص والدعم المباشر</h2>
           <p>للحصول على مفتاح ترخيص لمعرضك أو لأي استفسار قبل البدء، تواصل معنا مباشرة عبر واتساب.</p>
-          <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-dark">
-            <span style="display:inline-flex;align-items:center;gap:10px;">
+          <a href="https://wa.me/963997804468" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" aria-label="تواصل عبر واتساب على الرقم +963 997 804 468">
+            <span class="wa-main">
               <span class="wa-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-4.1-1.1L3 20z"/>
-                  <path d="M9.4 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.1.6-.5.8-.6.3-1.7.4-3.1-.1a9.2 9.2 0 0 1-4.5-4.5c-.5-1.4-.4-2.5-.1-3.1z"/>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
                 </svg>
               </span>
               <span>واتساب</span>
             </span>
-            <span class="ltr-iso" style="font-weight:700;color:var(--ink-dark-primary);">+963 997 804 468</span>
+            <span class="btn-whatsapp-phone ltr-iso">+963 997 804 468</span>
           </a>
         </div>
       </div>
@@ -1335,14 +1470,14 @@
       <div class="lightbox__bar">
         <h2 id="lightbox-caption" class="lightbox__caption">معاينة مكبّرة</h2>
         <button id="lightbox-close" type="button" class="lightbox__close" aria-label="إغلاق المعاينة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"/>
             <line x1="18" y1="6" x2="6" y2="18"/>
           </svg>
         </button>
       </div>
       <div class="lightbox__body">
-        <img id="lightbox-img" class="lightbox__img" src="assets/screens/dashboard-dark.png" alt="معاينة مكبّرة">
+        <img id="lightbox-img" class="lightbox__img" src="assets/screens/dashboard-light.png" alt="معاينة مكبّرة">
       </div>
     </div>
   </div>

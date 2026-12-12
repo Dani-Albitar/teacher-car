@@ -1,24 +1,116 @@
 /* ==========================================================================
    Teacher Car (تيتشر كار) — Official Website Interactive Controller
-   Pure Vanilla JS | Zero External Dependencies | Accessible RTL
+   Pure Vanilla JS | Zero External Dependencies | Accessible RTL | Safe DOM APIs
    ========================================================================== */
 
 (function () {
   'use strict';
 
+  var THEME_STORAGE_KEY = 'teachercar_theme';
+
   var DEFAULT_RELEASE_META = {
     version: '1.0.0',
     fileName: 'TeacherCar_v1.0.0.apk',
-    minAndroid: 'Android 7.0+ (API 24)',
-    sizeLabel: '77.4 ميجابايت',
-    sha256: '80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b',
-    downloadUrl: 'https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk'
+    minAndroid: 'أندرويد 7.0 فأحدث',
+    sizeLabel: '77.5 ميجابايت',
+    downloadUrl: 'downloads/TeacherCar_v1.0.0.apk'
   };
 
   var currentReleaseMeta = Object.assign({}, DEFAULT_RELEASE_META);
+  var heroThemeSetter = null;
 
   /* ------------------------------------------------------------------------
-     1. Sticky Header & Mobile Drawer
+     1. Site Theme Controller (Strictly Light Default + Persistent Toggle)
+     ------------------------------------------------------------------------ */
+  function readSavedTheme() {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch (err) {
+      return 'light';
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (err) {
+      // Ignore storage quota or private-mode restriction cleanly
+    }
+  }
+
+  function syncShowcaseScreensToTheme(theme) {
+    document.querySelectorAll('[data-theme-sync="screen"]').forEach(function (group) {
+      var targetBtn = group.querySelector('[data-variant-mode="' + theme + '"]');
+      if (targetBtn && typeof targetBtn.click === 'function') {
+        targetBtn.click();
+      }
+    });
+  }
+
+  function applyTheme(theme, options) {
+    var normalized = theme === 'dark' ? 'dark' : 'light';
+    var isDark = normalized === 'dark';
+    var opts = options || {};
+
+    document.documentElement.setAttribute('data-theme', normalized);
+
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#17191D' : '#F7F6F3');
+    }
+
+    var logoSrc = isDark ? 'assets/brand/logo_mark_dark.svg' : 'assets/brand/logo_mark_light.svg';
+    document.querySelectorAll('[data-brand-logo]').forEach(function (img) {
+      img.setAttribute('src', logoSrc);
+    });
+
+    var nextShortLabel = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    var nextLongLabel = isDark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', nextLongLabel);
+    });
+
+    document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+      el.textContent = nextShortLabel;
+    });
+
+    document.querySelectorAll('[data-theme-label-long]').forEach(function (el) {
+      el.textContent = nextLongLabel;
+    });
+
+    if (opts.syncScreens) {
+      if (typeof heroThemeSetter === 'function') {
+        heroThemeSetter(normalized);
+      }
+      syncShowcaseScreensToTheme(normalized);
+    }
+
+    if (opts.announce) {
+      var liveRegion = document.getElementById('theme-live-region');
+      if (liveRegion) {
+        liveRegion.textContent = isDark ? 'تم تفعيل الوضع الداكن.' : 'تم تفعيل الوضع الفاتح.';
+      }
+    }
+  }
+
+  function initTheme() {
+    var initialTheme = readSavedTheme();
+    applyTheme(initialTheme, { syncScreens: true, announce: false });
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        saveTheme(next);
+        applyTheme(next, { syncScreens: true, announce: true });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Sticky Header & Mobile Drawer
      ------------------------------------------------------------------------ */
   function initHeader() {
     var header = document.getElementById('site-header');
@@ -29,11 +121,7 @@
 
     if (header) {
       var onScroll = function () {
-        if (window.scrollY > 12) {
-          header.classList.add('is-scrolled');
-        } else {
-          header.classList.remove('is-scrolled');
-        }
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
       };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -50,8 +138,7 @@
     }
 
     toggleBtn.addEventListener('click', function () {
-      var open = !drawer.classList.contains('is-open');
-      setDrawerOpen(open);
+      setDrawerOpen(!drawer.classList.contains('is-open'));
     });
 
     drawer.querySelectorAll('a').forEach(function (link) {
@@ -75,12 +162,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Live Release Metadata Hydration (downloads/release-meta.json)
+     3. Live Release Metadata Hydration (downloads/release-meta.json)
      ------------------------------------------------------------------------ */
+  function resolveSameOriginDownloadUrl(meta) {
+    var fileName = meta.fileName || DEFAULT_RELEASE_META.fileName;
+    var candidate = typeof meta.downloadUrl === 'string' ? meta.downloadUrl.trim() : '';
+    if (candidate && !/^https?:\/\//i.test(candidate) && candidate.indexOf('//') !== 0) {
+      return candidate;
+    }
+    return 'downloads/' + fileName;
+  }
+
   function applyReleaseMeta(meta) {
     currentReleaseMeta = Object.assign({}, DEFAULT_RELEASE_META, meta || {});
-    var versionDisplay = 'v' + currentReleaseMeta.version;
-    var apkHref = currentReleaseMeta.downloadUrl || ('downloads/' + currentReleaseMeta.fileName);
+    var versionDisplay = 'v' + String(currentReleaseMeta.version || DEFAULT_RELEASE_META.version).replace(/^v/i, '');
+    var apkHref = resolveSameOriginDownloadUrl(currentReleaseMeta);
 
     document.querySelectorAll('[data-meta="version"]').forEach(function (el) {
       el.textContent = versionDisplay;
@@ -98,11 +194,6 @@
       el.textContent = currentReleaseMeta.minAndroid;
     });
 
-    document.querySelectorAll('[data-meta="sha256"]').forEach(function (el) {
-      el.textContent = currentReleaseMeta.sha256;
-      el.setAttribute('title', currentReleaseMeta.sha256);
-    });
-
     document.querySelectorAll('[data-apk-link]').forEach(function (link) {
       link.setAttribute('href', apkHref);
       link.setAttribute('download', currentReleaseMeta.fileName);
@@ -112,7 +203,6 @@
   function loadReleaseMeta() {
     applyReleaseMeta(DEFAULT_RELEASE_META);
 
-    // Skip fetch when inspected directly via file:// to avoid browser CORS console noise
     if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
       return;
     }
@@ -134,62 +224,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Copy SHA-256 Buttons
-     ------------------------------------------------------------------------ */
-  function copyTextToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      try {
-        var area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        area.style.pointerEvents = 'none';
-        document.body.appendChild(area);
-        area.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(area);
-        if (ok) resolve();
-        else reject(new Error('copy_failed'));
-      } catch (err) {
-        reject(err);
-      }
-    });
-  }
-
-  function initCopyButtons() {
-    var liveRegion = document.getElementById('copy-live-region');
-
-    document.querySelectorAll('[data-copy-sha]').forEach(function (btn) {
-      var labelSpan = btn.querySelector('[data-copy-label]');
-      var defaultLabel = labelSpan ? labelSpan.textContent : 'نسخ';
-      var resetTimer = null;
-
-      btn.addEventListener('click', function () {
-        var sha = currentReleaseMeta.sha256 || DEFAULT_RELEASE_META.sha256;
-        copyTextToClipboard(sha)
-          .then(function () {
-            btn.classList.add('is-copied');
-            if (labelSpan) labelSpan.textContent = 'تم النسخ';
-            if (liveRegion) liveRegion.textContent = 'تم نسخ بصمة التحقق إلى الحافظة.';
-            if (resetTimer) window.clearTimeout(resetTimer);
-            resetTimer = window.setTimeout(function () {
-              btn.classList.remove('is-copied');
-              if (labelSpan) labelSpan.textContent = defaultLabel;
-            }, 2200);
-          })
-          .catch(function () {
-            if (liveRegion) liveRegion.textContent = 'تعذّر النسخ التلقائي؛ يمكنك تحديد النص ونسخه يدوياً.';
-          });
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Hero Android Device Stage Switcher (Screen + Dark/Light Mode)
+     4. Hero Android Device Stage Switcher (Defaults Strictly to Light Screen)
      ------------------------------------------------------------------------ */
   function initHeroStage() {
     var img = document.getElementById('hero-device-img');
@@ -197,37 +232,40 @@
     var screenBtns = document.querySelectorAll('[data-hero-screen]');
     var themeBtn = document.getElementById('hero-theme-toggle');
     var themeLabel = document.getElementById('hero-theme-label');
+    var moonIcon = document.getElementById('hero-stage-icon-moon');
+    var sunIcon = document.getElementById('hero-stage-icon-sun');
 
     if (!img || !screenBtns.length) return;
 
     var screens = {
       dashboard: {
-        dark: 'assets/screens/dashboard-dark.png',
         light: 'assets/screens/dashboard-light.png',
-        captionDark: 'لوحة معرض السيارات الرئيسية — الوضع الداكن',
-        captionLight: 'لوحة معرض السيارات الرئيسية — الوضع الفاتح'
+        dark: 'assets/screens/dashboard-dark.png',
+        captionLight: 'لوحة معرض السيارات الرئيسية — الوضع الفاتح',
+        captionDark: 'لوحة معرض السيارات الرئيسية — الوضع الداكن'
       },
       carFile: {
-        dark: 'assets/screens/car-file-dark.png',
         light: 'assets/screens/car-file-light.png',
-        captionDark: 'ملف السيارة وتفاصيل رأس المال والشراكة — الوضع الداكن',
-        captionLight: 'ملف السيارة وتفاصيل رأس المال والشراكة — الوضع الفاتح'
+        dark: 'assets/screens/car-file-dark.png',
+        captionLight: 'ملف السيارة وتفاصيل رأس المال والشراكة — الوضع الفاتح',
+        captionDark: 'ملف السيارة وتفاصيل رأس المال والشراكة — الوضع الداكن'
       },
       employee: {
-        dark: 'assets/screens/employee-car-dark.png',
         light: 'assets/screens/employee-car-light.png',
-        captionDark: 'واجهة الموظف بعزل مالي تام — الوضع الداكن',
-        captionLight: 'واجهة الموظف بعزل مالي تام — الوضع الفاتح'
+        dark: 'assets/screens/employee-car-dark.png',
+        captionLight: 'واجهة الموظف بعزل مالي تام — الوضع الفاتح',
+        captionDark: 'واجهة الموظف بعزل مالي تام — الوضع الداكن'
       }
     };
 
     var activeKey = 'dashboard';
-    var activeTheme = 'dark';
+    var activeTheme = 'light';
 
     function renderHeroScreen() {
       var item = screens[activeKey] || screens.dashboard;
-      var src = activeTheme === 'dark' ? item.dark : item.light;
-      var caption = activeTheme === 'dark' ? item.captionDark : item.captionLight;
+      var isDarkScreen = activeTheme === 'dark';
+      var src = isDarkScreen ? item.dark : item.light;
+      var caption = isDarkScreen ? item.captionDark : item.captionLight;
 
       img.setAttribute('src', src);
       img.setAttribute('alt', caption);
@@ -243,12 +281,23 @@
       });
 
       if (themeLabel) {
-        themeLabel.textContent = activeTheme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن';
+        themeLabel.textContent = isDarkScreen ? 'الوضع الفاتح' : 'الوضع الداكن';
+      }
+      if (moonIcon) {
+        moonIcon.style.display = isDarkScreen ? 'none' : 'block';
+      }
+      if (sunIcon) {
+        sunIcon.style.display = isDarkScreen ? 'block' : 'none';
       }
       if (themeBtn) {
-        themeBtn.setAttribute('aria-pressed', String(activeTheme === 'light'));
+        themeBtn.setAttribute('aria-pressed', String(isDarkScreen));
       }
     }
+
+    heroThemeSetter = function (nextTheme) {
+      activeTheme = nextTheme === 'dark' ? 'dark' : 'light';
+      renderHeroScreen();
+    };
 
     screenBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -436,14 +485,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Bootstrap
+     Bootstrap (Order ensures Hero & Showcase initialize before Theme sync)
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
     loadReleaseMeta();
-    initCopyButtons();
     initHeroStage();
     initShowcase();
+    initTheme();
     initLightbox();
     initFaq();
   });

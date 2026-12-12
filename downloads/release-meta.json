@@ -1,9 +1,7 @@
-﻿{
+{
     "version":  "1.0.0",
     "fileName":  "TeacherCar_v1.0.0.apk",
     "minAndroid":  "Android 7.0+ (API 24)",
-    "sizeBytes":  81111341,
-    "sizeLabel":  "77.4 ميجابايت",
-    "sha256":  "80a260e6ac5b63f600cd6ea666a82b86cb805d4b4a3cb0d092f019bcdfab3e4b",
-    "downloadUrl":  "https://github.com/albitardani-commits/teacher-car/releases/download/v1.0.0/TeacherCar_v1.0.0.apk"
+    "sizeBytes":  81277193,
+    "sizeLabel":  "77.5 ميجابايت"
 }
