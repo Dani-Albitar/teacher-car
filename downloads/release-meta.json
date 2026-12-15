@@ -1,25 +1,25 @@
 {
-  "version": "2.1.0",
-  "apkUrl": "downloads/TeacherCar_v2.1.0.apk",
-  "apkSizeLabel": "79.3 MB",
-  "fileName": "TeacherCar_v2.1.0.apk",
-  "sizeLabel": "79.3 MB",
+  "version": "2.2.0",
+  "apkUrl": "downloads/TeacherCar_v2.2.0.apk",
+  "apkSizeLabel": "79.4 MB",
+  "fileName": "TeacherCar_v2.2.0.apk",
+  "sizeLabel": "79.4 MB",
   "minAndroid": "أندرويد 8+",
   "android": {
-    "filename": "TeacherCar_v2.1.0.apk",
-    "url": "downloads/TeacherCar_v2.1.0.apk",
-    "sizeBytes": 83146257,
-    "sizeLabel": "79.3 MB",
+    "filename": "TeacherCar_v2.2.0.apk",
+    "url": "downloads/TeacherCar_v2.2.0.apk",
+    "sizeBytes": 83294145,
+    "sizeLabel": "79.4 MB",
     "minOs": "أندرويد 8+",
-    "badge": "الإصدار 2.1.0 · يعمل أونلاين وأوفلاين · أندرويد 8+"
+    "badge": "الإصدار 2.2.0 · يعمل أونلاين وأوفلاين · أندرويد 8+"
   },
   "windows": {
     "available": true,
-    "filename": "TeacherCar_Setup_v2.1.0.exe",
-    "url": "downloads/TeacherCar_Setup_v2.1.0.exe",
-    "sizeBytes": 16915616,
+    "filename": "TeacherCar_Setup_v2.2.0.exe",
+    "url": "downloads/TeacherCar_Setup_v2.2.0.exe",
+    "sizeBytes": 16931926,
     "sizeLabel": "16.1 MB",
     "minOs": "ويندوز 10 / 11 (64-bit)",
-    "badge": "الإصدار 2.1.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D"
+    "badge": "الإصدار 2.2.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D"
   }
 }

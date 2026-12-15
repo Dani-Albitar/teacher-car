@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Teacher Car (تيتشر كار) v2.1 — Official Website Interactive Controller
+   Teacher Car (تيتشر كار) v2.2 — Official Website Interactive Controller
    Pure Vanilla JS | Zero External Dependencies | Accessible RTL | Safe DOM APIs
    Dual-Platform Hydration (Android APK + Windows 10/11 64-bit EXE)
    ========================================================================== */
@@ -10,27 +10,27 @@
   var THEME_STORAGE_KEY = 'teachercar_theme';
 
   var DEFAULT_RELEASE_META = {
-    version: '2.1.0',
-    apkUrl: 'downloads/TeacherCar_v2.1.0.apk',
+    version: '2.2.0',
+    apkUrl: 'downloads/TeacherCar_v2.2.0.apk',
     apkSizeLabel: 'حزمة رسمية مباشرة',
-    fileName: 'TeacherCar_v2.1.0.apk',
+    fileName: 'TeacherCar_v2.2.0.apk',
     sizeLabel: 'حزمة رسمية مباشرة',
     minAndroid: 'أندرويد 8+',
     android: {
-      filename: 'TeacherCar_v2.1.0.apk',
-      url: 'downloads/TeacherCar_v2.1.0.apk',
+      filename: 'TeacherCar_v2.2.0.apk',
+      url: 'downloads/TeacherCar_v2.2.0.apk',
       sizeLabel: 'حزمة رسمية مباشرة',
       minOs: 'أندرويد 8+',
-      badge: 'الإصدار 2.1.0 · يعمل أونلاين وأوفلاين · أندرويد 8+'
+      badge: 'الإصدار 2.2.0 · يعمل أونلاين وأوفلاين · أندرويد 8+'
     },
     windows: {
       available: true,
       unavailableLabel: 'نسخة ويندوز — اطلب رابط التثبيت المباشر',
-      filename: 'TeacherCar_Setup_v2.1.0.exe',
-      url: 'downloads/TeacherCar_Setup_v2.1.0.exe',
+      filename: 'TeacherCar_Setup_v2.2.0.exe',
+      url: 'downloads/TeacherCar_Setup_v2.2.0.exe',
       sizeLabel: 'حزمة رسمية مباشرة',
       minOs: 'ويندوز 10 / 11 (64-bit)',
-      badge: 'الإصدار 2.1.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D'
+      badge: 'الإصدار 2.2.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D'
     }
   };
 
@@ -195,7 +195,7 @@
   var LTR_TOKEN_PATTERN =
     /\+\d[\d\s-]{6,}\d|\(\d+-bit\)|\((?:APK|EXE|SmartScreen|PDF)\)|\b[A-Za-z]:\\|\b\d+(?:\.\d+)?\s*(?:MB|GB|KB)\b|\b\d+(?:\.\d+)?\s*mm(?:\s*\/\s*\d+(?:\.\d+)?\s*mm)?(?![A-Za-z0-9_]|\.[A-Za-z0-9_])|\b\d+\s*[×xX]\s*\d+(?![A-Za-z0-9_]|\.[A-Za-z0-9_])|(^|[^\w./-])(v?\d+(?:\.\d+){1,2}\+?)(?![A-Za-z0-9_+-]|[./][A-Za-z0-9_]|\s*(?:MB|GB|KB|mm)\b|\s*[×xX]\s*\d)|\b\d+\s*\/\s*\d+\b|\b\d+\+(?![A-Za-z0-9_])|\b\d+-bit\b|\b(?:APK|EXE|SmartScreen|A4|PDF|QR)\b|(القرص\s+)([A-Z])(?![A-Za-z0-9_:\\])/g;
 
-  /* Isolate LTR tokens (e.g. (64-bit), (APK), (EXE), (SmartScreen), v2.1.0,
+  /* Isolate LTR tokens (e.g. (64-bit), (APK), (EXE), (SmartScreen), v2.2.0,
      7.0+, 78.7 MB, 80mm, 1080×1080, 10/11, 8+/24+, D:\, drive letter D,
      +963 997 804 468) with Unicode LRI/PDI so RTL hydration & clipboard copy
      never reorder tokens. Version tokens are anchored away from filenames. */
@@ -432,7 +432,7 @@
     }
 
     window
-      .fetch('downloads/release-meta.json?v=2.1.0', { cache: 'no-store' })
+      .fetch('downloads/release-meta.json?v=2.2.0', { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) return null;
         return res.json();
