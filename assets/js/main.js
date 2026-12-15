@@ -363,7 +363,7 @@
     }
 
     window
-      .fetch('downloads/release-meta.json', { cache: 'no-store' })
+      .fetch('downloads/release-meta.json?v=2.0.0', { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) return null;
         return res.json();

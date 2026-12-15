@@ -14,11 +14,11 @@
     "badge": "الإصدار 2.0.0 · يعمل أونلاين وأوفلاين · أندرويد 8+"
   },
   "windows": {
-    "available": false,
-    "unavailableLabel": "نسخة ويندوز — اطلب رابط التثبيت المباشر",
+    "available": true,
     "filename": "TeacherCar_Setup_v2.0.0.exe",
     "url": "downloads/TeacherCar_Setup_v2.0.0.exe",
-    "sizeLabel": "حزمة رسمية مباشرة",
+    "sizeBytes": 16861242,
+    "sizeLabel": "16.1 MB",
     "minOs": "ويندوز 10 / 11 (64-bit)",
     "badge": "الإصدار 2.0.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D"
   }
