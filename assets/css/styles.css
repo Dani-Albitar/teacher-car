@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Teacher Car (تيتشر كار) — Official Download Website Stylesheet
+   Teacher Car (تيتشر كار) v2.0 — Official Download Website Stylesheet
    Direction C: Warm Stone Light Default + Handcrafted Asphalt Dark Mode
    Self-hosted Tajawal Typography | Zero Positive Letter-Spacing | RTL Native
    ========================================================================== */
@@ -75,6 +75,16 @@
   --accent-tint: #FDEEE6;
   --accent-tint-border: #F5CEB8;
   --accent-tint-ink: #A63504;
+
+  /* Executive Desktop Windows CTA Accent (16.5:1 Contrast) */
+  --desktop-btn-bg: #1B1E23;
+  --desktop-btn-hover: #2E333C;
+  --desktop-btn-fg: #FFFFFF;
+  --desktop-btn-sub: #E7E4DE;
+  --desktop-btn-border: #1B1E23;
+  --desktop-accent: #1B5FA3;
+  --desktop-accent-bg: #E8F1FA;
+  --desktop-accent-border: #BDD6F0;
 
   /* WhatsApp Executive Contact Accent */
   --wa-btn-bg: #FFFFFF;
@@ -163,6 +173,16 @@
   --accent-tint-border: #5E341D;
   --accent-tint-ink: #FFA16B;
 
+  /* Executive Desktop Windows CTA Accent (Dark Asphalt — 12.0:1 Contrast) */
+  --desktop-btn-bg: #2B3038;
+  --desktop-btn-hover: #363D48;
+  --desktop-btn-fg: #F4F2EE;
+  --desktop-btn-sub: #D6D3CC;
+  --desktop-btn-border: #545D6C;
+  --desktop-accent: #7CB9F8;
+  --desktop-accent-bg: #132438;
+  --desktop-accent-border: #25466C;
+
   --wa-btn-bg: #22252A;
   --wa-btn-hover-bg: #2B3038;
   --wa-btn-border: #454C58;
@@ -221,7 +241,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.75;
@@ -231,6 +251,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body.modal-open {
@@ -279,6 +303,11 @@ button {
   direction: ltr;
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+
+.nowrap-inline {
+  white-space: nowrap;
   display: inline-block;
 }
 
@@ -462,6 +491,18 @@ ol {
   border-color: var(--accent);
 }
 
+/* Executive Desktop Windows EXE CTA */
+.btn-desktop {
+  background-color: var(--desktop-btn-bg);
+  color: var(--desktop-btn-fg);
+  border: 1px solid var(--desktop-btn-border);
+}
+
+.btn-desktop:hover {
+  background-color: var(--desktop-btn-hover);
+  border-color: var(--desktop-accent);
+}
+
 /* Executive WhatsApp Contact CTA (Unified Light & Dark) */
 .btn-whatsapp {
   background-color: var(--wa-btn-bg);
@@ -636,6 +677,7 @@ ol {
 .nav-links a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   font-size: 15px;
@@ -758,16 +800,16 @@ ol {
 }
 
 .hero-content {
-  max-width: 650px;
+  max-width: 670px;
   min-width: 0;
 }
 
 .hero-title {
-  font-size: clamp(27px, 4vw, 48px);
+  font-size: clamp(27px, 3.8vw, 46px);
   font-weight: 800;
-  line-height: 1.26;
+  line-height: 1.28;
   color: var(--ink-primary);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-title__accent {
@@ -778,8 +820,156 @@ ol {
   font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.82;
   color: var(--ink-secondary);
-  margin-bottom: 26px;
-  max-width: 600px;
+  margin-bottom: 24px;
+  max-width: 640px;
+}
+
+/* Dual-Platform Hero Download Cards (Android APK + Windows EXE) */
+.hero-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.platform-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 92px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  text-align: start;
+  max-width: 100%;
+  min-width: 0;
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.platform-cta:active {
+  transform: translateY(1px);
+}
+
+.platform-cta--android {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  border: 1px solid var(--accent);
+}
+
+.platform-cta--android:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.platform-cta--windows {
+  background-color: var(--desktop-btn-bg);
+  color: var(--desktop-btn-fg);
+  border: 1px solid var(--desktop-btn-border);
+}
+
+.platform-cta--windows:hover {
+  background-color: var(--desktop-btn-hover);
+  border-color: var(--desktop-accent);
+}
+
+.platform-cta.is-recommended {
+  box-shadow: 0 0 0 2px var(--bg-band-canvas), 0 0 0 4px var(--accent);
+}
+
+.platform-cta--windows.is-recommended {
+  box-shadow: 0 0 0 2px var(--bg-band-canvas), 0 0 0 4px var(--desktop-accent);
+}
+
+.platform-cta__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.platform-cta__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.platform-cta__icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.platform-cta__title {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.platform-cta__sub {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .platform-cta--android .platform-cta__sub {
+  border-top-color: rgba(18, 19, 21, 0.22);
+}
+
+.platform-cta--windows .platform-cta__sub {
+  color: var(--desktop-btn-sub);
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.platform-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.platform-cta--android .platform-rec-badge {
+  background-color: #FFFFFF;
+  color: #A63504;
+}
+
+[data-theme="dark"] .platform-cta--android .platform-rec-badge {
+  background-color: #121315;
+  color: #FFA16B;
+}
+
+.platform-cta--windows .platform-rec-badge {
+  background-color: var(--desktop-accent-bg);
+  color: var(--desktop-accent);
+  border: 1px solid var(--desktop-accent-border);
+}
+
+.platform-rec-badge--card {
+  background-color: var(--accent-tint);
+  color: var(--accent-tint-ink);
+  border: 1px solid var(--accent-tint-border);
+}
+
+.download-vault--windows .platform-rec-badge--card,
+.install-card--windows .platform-rec-badge--card {
+  background-color: var(--desktop-accent-bg);
+  color: var(--desktop-accent);
+  border: 1px solid var(--desktop-accent-border);
 }
 
 .hero-ctas {
@@ -787,7 +977,49 @@ ol {
   flex-wrap: wrap;
   align-items: stretch;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.hero-ctas .btn-whatsapp {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Hero Dual-Device Sync Pill */
+.stage-sync-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  max-width: 100%;
+  text-align: center;
+}
+
+.stage-sync-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.stage-sync-pill strong {
+  color: var(--ink-primary);
+}
+
+.hero-os-note {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
 }
 
 /* Clean Human-Friendly Dealer Trust Strip in Hero */
@@ -940,8 +1172,8 @@ ol {
 }
 
 .stage-pill {
-  min-height: 38px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -966,8 +1198,8 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 6px 13px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -1357,8 +1589,8 @@ ol {
 }
 
 .variant-btn {
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
@@ -1638,13 +1870,14 @@ ol {
 }
 
 /* ==========================================================================
-   7. Download & 3-Step Installation Section (Clean Dealer Experience)
+   7. Dual-Platform Download & Installation Section (Android APK + Windows EXE)
    ========================================================================== */
-.download-grid {
+.download-platforms-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   align-items: stretch;
+  margin-bottom: 24px;
 }
 
 .download-vault {
@@ -1652,30 +1885,71 @@ ol {
   border: 1px solid var(--border-subtle);
   border-inline-start: 4px solid var(--accent);
   border-radius: var(--radius-xl);
-  padding: 34px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
   min-width: 0;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.download-vault--windows {
+  border-inline-start-color: var(--desktop-accent);
+}
+
+.download-vault.is-recommended {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.download-vault--windows.is-recommended {
+  box-shadow: 0 0 0 2px var(--desktop-accent);
 }
 
 .download-vault__head {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
+}
+
+.download-vault__head-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.download-vault__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .download-vault__icon {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 14px;
   border: 1px solid var(--border-strong);
   overflow: hidden;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-inner);
+}
+
+.download-vault__icon--windows {
+  background-color: var(--desktop-accent-bg);
+  border-color: var(--desktop-accent-border);
+  color: var(--desktop-accent);
+}
+
+.download-vault__icon--windows svg {
+  width: 28px;
+  height: 28px;
 }
 
 .download-vault__title {
-  font-size: clamp(20px, 2vw, 24px);
+  font-size: clamp(19px, 1.9vw, 23px);
   font-weight: 800;
   line-height: 1.3;
   color: var(--ink-primary);
@@ -1685,20 +1959,46 @@ ol {
   font-size: 13px;
   color: var(--ink-muted);
   margin-top: 3px;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.download-vault__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-inner);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.download-vault__badge svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.download-vault--windows .download-vault__badge svg {
+  color: var(--desktop-accent);
 }
 
 .download-specs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .spec-box {
   background-color: var(--bg-inner);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 13px 15px;
+  padding: 12px 14px;
   min-width: 0;
 }
 
@@ -1706,16 +2006,17 @@ ol {
   display: block;
   font-size: 12px;
   color: var(--ink-muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .spec-box__value {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-primary);
+  overflow-wrap: anywhere;
 }
 
 .spec-box__value--verified {
@@ -1731,7 +2032,7 @@ ol {
 .download-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .download-actions .btn {
@@ -1748,43 +2049,105 @@ ol {
   background-color: var(--profit-bg);
   border: 1px solid var(--profit-border);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 13px 15px;
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.65;
   color: var(--profit-fg);
 }
 
+.download-note--info {
+  background-color: var(--desktop-accent-bg);
+  border-color: var(--desktop-accent-border);
+  color: var(--desktop-accent);
+}
+
 .download-note svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-/* 3-Step Installation Guide */
+/* Unified License Activation Strip */
+.download-license-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  background-color: var(--bg-card-on-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.download-license-bar__text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.download-license-bar__title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.download-license-bar__desc {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+/* Dual-Platform 2-Column Installation Guide */
+.install-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
 .install-card {
   background-color: var(--bg-card-on-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: 34px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
   min-width: 0;
 }
 
+.install-card.is-recommended {
+  border-color: var(--accent);
+}
+
+.install-card--windows.is-recommended {
+  border-color: var(--desktop-accent);
+}
+
+.install-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .install-card__title {
-  font-size: clamp(20px, 2vw, 22px);
+  font-size: clamp(19px, 1.9vw, 21px);
   font-weight: 800;
   color: var(--ink-primary);
   line-height: 1.35;
 }
 
 .install-card__lead {
-  font-size: 15px;
+  font-size: 14.5px;
+  line-height: 1.72;
   color: var(--ink-secondary);
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .install-steps {
@@ -1792,36 +2155,41 @@ ol {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: auto;
+  gap: 12px;
 }
 
 .install-step {
   display: grid;
-  grid-template-columns: 50px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
   align-items: flex-start;
   background-color: var(--bg-inner);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 16px;
 }
 
 .install-step__badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-md);
   background-color: var(--accent-tint);
   border: 1px solid var(--accent-tint-border);
   color: var(--accent);
 }
 
+.install-card--windows .install-step__badge {
+  background-color: var(--desktop-accent-bg);
+  border-color: var(--desktop-accent-border);
+  color: var(--desktop-accent);
+}
+
 .install-step__badge svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .install-step__num {
@@ -1831,8 +2199,12 @@ ol {
   margin-bottom: 2px;
 }
 
+.install-card--windows .install-step__num {
+  color: var(--desktop-accent);
+}
+
 .install-step__title {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--ink-primary);
   margin-bottom: 4px;
@@ -1842,6 +2214,19 @@ ol {
   font-size: 14px;
   line-height: 1.72;
   color: var(--ink-secondary);
+}
+
+.smartscreen-tip {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--desktop-accent-bg);
+  border: 1px solid var(--desktop-accent-border);
+  color: var(--desktop-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 /* ==========================================================================
@@ -1986,7 +2371,7 @@ ol {
 .footer-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -2183,7 +2568,8 @@ ol {
     padding: 28px;
   }
 
-  .download-grid {
+  .download-platforms-grid,
+  .install-guides-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2210,12 +2596,25 @@ ol {
     margin-bottom: 32px;
   }
 
+  .hero-download-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-ctas {
     flex-direction: column;
     align-items: stretch;
   }
 
   .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .download-license-bar {
+    padding: 20px 18px;
+  }
+
+  .download-license-bar .btn {
     width: 100%;
   }
 

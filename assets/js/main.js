@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Teacher Car (تيتشر كار) — Official Website Interactive Controller
+   Teacher Car (تيتشر كار) v2.0 — Official Website Interactive Controller
    Pure Vanilla JS | Zero External Dependencies | Accessible RTL | Safe DOM APIs
+   Dual-Platform Hydration (Android APK + Windows 10/11 64-bit EXE)
    ========================================================================== */
 
 (function () {
@@ -9,14 +10,32 @@
   var THEME_STORAGE_KEY = 'teachercar_theme';
 
   var DEFAULT_RELEASE_META = {
-    version: '1.0.0',
-    fileName: 'TeacherCar_v1.0.0.apk',
-    minAndroid: 'أندرويد 7.0 فأحدث',
-    sizeLabel: '77.5 ميجابايت',
-    downloadUrl: 'downloads/TeacherCar_v1.0.0.apk'
+    version: '2.0.0',
+    apkUrl: 'downloads/TeacherCar_v2.0.0.apk',
+    apkSizeLabel: 'حزمة رسمية مباشرة',
+    fileName: 'TeacherCar_v2.0.0.apk',
+    sizeLabel: 'حزمة رسمية مباشرة',
+    minAndroid: 'أندرويد 8+',
+    android: {
+      filename: 'TeacherCar_v2.0.0.apk',
+      url: 'downloads/TeacherCar_v2.0.0.apk',
+      sizeLabel: 'حزمة رسمية مباشرة',
+      minOs: 'أندرويد 8+',
+      badge: 'الإصدار 2.0.0 · يعمل أونلاين وأوفلاين · أندرويد 8+'
+    },
+    windows: {
+      available: true,
+      unavailableLabel: 'نسخة ويندوز — اطلب رابط التثبيت المباشر',
+      filename: 'TeacherCar_Setup_v2.0.0.exe',
+      url: 'downloads/TeacherCar_Setup_v2.0.0.exe',
+      sizeLabel: 'حزمة رسمية مباشرة',
+      minOs: 'ويندوز 10 / 11 (64-bit)',
+      badge: 'الإصدار 2.0.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D'
+    }
   };
 
-  var currentReleaseMeta = Object.assign({}, DEFAULT_RELEASE_META);
+  var WHATSAPP_SUPPORT_URL = 'https://wa.me/963997804468';
+
   var heroThemeSetter = null;
 
   /* ------------------------------------------------------------------------
@@ -162,41 +181,177 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Live Release Metadata Hydration (downloads/release-meta.json)
+     3. Dual-Platform Release Metadata Hydration (downloads/release-meta.json)
      ------------------------------------------------------------------------ */
-  function resolveSameOriginDownloadUrl(meta) {
-    var fileName = meta.fileName || DEFAULT_RELEASE_META.fileName;
-    var candidate = typeof meta.downloadUrl === 'string' ? meta.downloadUrl.trim() : '';
-    if (candidate && !/^https?:\/\//i.test(candidate) && candidate.indexOf('//') !== 0) {
-      return candidate;
+  function sanitizeText(value, fallback) {
+    if (typeof value !== 'string') return fallback;
+    var trimmed = value.trim();
+    if (!trimmed || trimmed === '...' || trimmed === 'TBD' || trimmed === 'N/A') {
+      return fallback;
     }
-    return 'downloads/' + fileName;
+    return trimmed;
   }
 
-  function applyReleaseMeta(meta) {
-    currentReleaseMeta = Object.assign({}, DEFAULT_RELEASE_META, meta || {});
-    var versionDisplay = 'v' + String(currentReleaseMeta.version || DEFAULT_RELEASE_META.version).replace(/^v/i, '');
-    var apkHref = resolveSameOriginDownloadUrl(currentReleaseMeta);
+  /* Isolate LTR tokens (e.g. (64-bit), 8+, 10 / 11, D:\) with Unicode LRI/PDI
+     so RTL textContent hydration never reorders them to (bit-64) or +8. */
+  function isolateLtrTokens(text) {
+    if (typeof text !== 'string' || !text) return text;
+    if (text.indexOf('\u2066') !== -1) return text;
+    return text.replace(
+      /\(\d+-bit\)|\b\d+-bit\b|\b\d+\s*\/\s*\d+\b|\b\d+\+|\b[A-Za-z]:\\/g,
+      function (token) {
+        return '\u2066' + token + '\u2069';
+      }
+    );
+  }
 
-    document.querySelectorAll('[data-meta="version"]').forEach(function (el) {
-      el.textContent = versionDisplay;
-    });
+  function resolveSameOriginUrl(candidateUrl, fallbackFileName) {
+    var candidate = typeof candidateUrl === 'string' ? candidateUrl.trim() : '';
+    if (
+      candidate &&
+      !/^https?:\/\//i.test(candidate) &&
+      candidate.indexOf('//') !== 0 &&
+      candidate.indexOf('..') === -1 &&
+      candidate.indexOf('downloads/') === 0
+    ) {
+      return candidate;
+    }
+    return 'downloads/' + fallbackFileName;
+  }
 
-    document.querySelectorAll('[data-meta="fileName"]').forEach(function (el) {
-      el.textContent = currentReleaseMeta.fileName;
-    });
+  function normalizeReleaseMeta(raw) {
+    var source = raw && typeof raw === 'object' ? raw : {};
+    var versionNum = sanitizeText(source.version, DEFAULT_RELEASE_META.version).replace(/^v/i, '');
 
-    document.querySelectorAll('[data-meta="sizeLabel"]').forEach(function (el) {
-      el.textContent = currentReleaseMeta.sizeLabel;
-    });
+    var rawAndroid = source.android && typeof source.android === 'object' ? source.android : {};
+    var rawWindows = source.windows && typeof source.windows === 'object' ? source.windows : {};
 
-    document.querySelectorAll('[data-meta="minAndroid"]').forEach(function (el) {
-      el.textContent = currentReleaseMeta.minAndroid;
+    var androidFile = sanitizeText(
+      rawAndroid.filename || rawAndroid.fileName || source.fileName,
+      DEFAULT_RELEASE_META.android.filename
+    );
+    var androidUrl = resolveSameOriginUrl(
+      rawAndroid.url || rawAndroid.downloadUrl || source.apkUrl || source.downloadUrl,
+      androidFile
+    );
+    var androidSize = sanitizeText(
+      rawAndroid.sizeLabel || source.apkSizeLabel || source.sizeLabel,
+      DEFAULT_RELEASE_META.android.sizeLabel
+    );
+    var androidMinOs = sanitizeText(
+      rawAndroid.minOs || source.minAndroid,
+      DEFAULT_RELEASE_META.android.minOs
+    );
+    var androidBadge = sanitizeText(
+      rawAndroid.badge,
+      'الإصدار ' + versionNum + ' · يعمل أونلاين وأوفلاين · ' + androidMinOs
+    );
+
+    var windowsAvailable = rawWindows.available !== false;
+    var windowsUnavailableLabel = sanitizeText(
+      rawWindows.unavailableLabel,
+      DEFAULT_RELEASE_META.windows.unavailableLabel
+    );
+    var windowsFile = sanitizeText(
+      rawWindows.filename || rawWindows.fileName,
+      DEFAULT_RELEASE_META.windows.filename
+    );
+    var windowsUrl = resolveSameOriginUrl(
+      rawWindows.url || rawWindows.downloadUrl,
+      windowsFile
+    );
+    var windowsSize = sanitizeText(
+      rawWindows.sizeLabel,
+      DEFAULT_RELEASE_META.windows.sizeLabel
+    );
+    var windowsMinOs = sanitizeText(
+      rawWindows.minOs,
+      DEFAULT_RELEASE_META.windows.minOs
+    );
+    var windowsBadge = sanitizeText(
+      rawWindows.badge,
+      'الإصدار ' + versionNum + ' · ' + windowsMinOs + ' · تخزين تلقائي على القرص D'
+    );
+
+    return {
+      versionNum: versionNum,
+      versionDisplay: 'v' + versionNum,
+      android: {
+        filename: androidFile,
+        url: androidUrl,
+        sizeLabel: androidSize,
+        minOs: androidMinOs,
+        badge: androidBadge
+      },
+      windows: {
+        available: windowsAvailable,
+        unavailableLabel: windowsUnavailableLabel,
+        filename: windowsFile,
+        url: windowsUrl,
+        sizeLabel: windowsSize,
+        minOs: windowsMinOs,
+        badge: windowsBadge
+      }
+    };
+  }
+
+  function setMetaText(key, value) {
+    var isolated = isolateLtrTokens(value);
+    document.querySelectorAll('[data-meta="' + key + '"]').forEach(function (el) {
+      el.textContent = isolated;
     });
+  }
+
+  function applyReleaseMeta(rawMeta) {
+    var meta = normalizeReleaseMeta(rawMeta);
+
+    setMetaText('version', meta.versionDisplay);
+    setMetaText('versionNum', meta.versionNum);
+
+    setMetaText('android.filename', meta.android.filename);
+    setMetaText('android.sizeLabel', meta.android.sizeLabel);
+    setMetaText('android.minOs', meta.android.minOs);
+    setMetaText('android.badge', meta.android.badge);
+
+    setMetaText('windows.filename', meta.windows.filename);
+    setMetaText('windows.sizeLabel', meta.windows.sizeLabel);
+    setMetaText('windows.minOs', meta.windows.minOs);
+    setMetaText('windows.badge', meta.windows.badge);
+
+    // Backwards-compatible selectors
+    setMetaText('fileName', meta.android.filename);
+    setMetaText('sizeLabel', meta.android.sizeLabel);
+    setMetaText('minAndroid', meta.android.minOs);
 
     document.querySelectorAll('[data-apk-link]').forEach(function (link) {
-      link.setAttribute('href', apkHref);
-      link.setAttribute('download', currentReleaseMeta.fileName);
+      link.setAttribute('href', meta.android.url);
+      link.setAttribute('download', meta.android.filename);
+    });
+
+    document.querySelectorAll('[data-win-link]').forEach(function (link) {
+      var defaultLabel = link.querySelector('[data-win-label-default]');
+      var unavailableLabel = link.querySelector('[data-win-label-unavailable]');
+
+      if (meta.windows.available) {
+        link.setAttribute('href', meta.windows.url);
+        link.setAttribute('download', meta.windows.filename);
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+        link.removeAttribute('data-win-unavailable');
+        if (defaultLabel) defaultLabel.removeAttribute('hidden');
+        if (unavailableLabel) unavailableLabel.setAttribute('hidden', '');
+      } else {
+        link.removeAttribute('download');
+        link.setAttribute('href', WHATSAPP_SUPPORT_URL);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+        link.setAttribute('data-win-unavailable', 'true');
+        if (defaultLabel) defaultLabel.setAttribute('hidden', '');
+        if (unavailableLabel) {
+          unavailableLabel.textContent = isolateLtrTokens(meta.windows.unavailableLabel);
+          unavailableLabel.removeAttribute('hidden');
+        }
+      }
     });
   }
 
@@ -224,7 +379,48 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Hero Android Device Stage Switcher (Defaults Strictly to Light Screen)
+     4. Smart Visitor Platform Highlight (Android vs Windows)
+     ------------------------------------------------------------------------ */
+  function detectVisitorPlatform() {
+    var ua = (window.navigator && window.navigator.userAgent) || '';
+    var platform = '';
+    if (window.navigator && window.navigator.userAgentData && window.navigator.userAgentData.platform) {
+      platform = String(window.navigator.userAgentData.platform);
+    } else if (window.navigator && window.navigator.platform) {
+      platform = String(window.navigator.platform);
+    }
+
+    var combined = (ua + ' ' + platform).toLowerCase();
+    if (combined.indexOf('android') !== -1) {
+      return 'android';
+    }
+    if (combined.indexOf('win') !== -1) {
+      return 'windows';
+    }
+    return null;
+  }
+
+  function initPlatformHighlight() {
+    var detected = detectVisitorPlatform();
+    if (!detected) return;
+
+    document.documentElement.setAttribute('data-detected-os', detected);
+
+    document.querySelectorAll('[data-platform-cta="' + detected + '"]').forEach(function (el) {
+      el.classList.add('is-recommended');
+    });
+
+    document.querySelectorAll('[data-platform-card="' + detected + '"]').forEach(function (el) {
+      el.classList.add('is-recommended');
+    });
+
+    document.querySelectorAll('[data-platform-rec="' + detected + '"]').forEach(function (badge) {
+      badge.removeAttribute('hidden');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Hero Android Device Stage Switcher (Defaults Strictly to Light Screen)
      ------------------------------------------------------------------------ */
   function initHeroStage() {
     var img = document.getElementById('hero-device-img');
@@ -317,7 +513,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Showcase Gallery Tabs & Variant Toggles
+     6. Interactive Showcase Gallery Tabs & Variant Toggles
      ------------------------------------------------------------------------ */
   function initShowcase() {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-showcase-tab]'));
@@ -397,7 +593,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Accessible RTL Lightbox Modal
+     7. Accessible RTL Lightbox Modal
      ------------------------------------------------------------------------ */
   function initLightbox() {
     var modal = document.getElementById('lightbox');
@@ -457,7 +653,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Executive FAQ Accordion
+     8. Executive FAQ Accordion
      ------------------------------------------------------------------------ */
   function initFaq() {
     var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
@@ -490,6 +686,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
     loadReleaseMeta();
+    initPlatformHighlight();
     initHeroStage();
     initShowcase();
     initTheme();

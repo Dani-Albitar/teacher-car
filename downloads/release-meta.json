@@ -1,7 +1,25 @@
 {
-    "version":  "1.0.0",
-    "fileName":  "TeacherCar_v1.0.0.apk",
-    "minAndroid":  "Android 7.0+ (API 24)",
-    "sizeBytes":  81277193,
-    "sizeLabel":  "77.5 ميجابايت"
+  "version": "2.0.0",
+  "apkUrl": "downloads/TeacherCar_v2.0.0.apk",
+  "apkSizeLabel": "78.7 MB",
+  "fileName": "TeacherCar_v2.0.0.apk",
+  "sizeLabel": "78.7 MB",
+  "minAndroid": "أندرويد 8+",
+  "android": {
+    "filename": "TeacherCar_v2.0.0.apk",
+    "url": "downloads/TeacherCar_v2.0.0.apk",
+    "sizeBytes": 82506961,
+    "sizeLabel": "78.7 MB",
+    "minOs": "أندرويد 8+",
+    "badge": "الإصدار 2.0.0 · يعمل أونلاين وأوفلاين · أندرويد 8+"
+  },
+  "windows": {
+    "available": false,
+    "unavailableLabel": "نسخة ويندوز — اطلب رابط التثبيت المباشر",
+    "filename": "TeacherCar_Setup_v2.0.0.exe",
+    "url": "downloads/TeacherCar_Setup_v2.0.0.exe",
+    "sizeLabel": "حزمة رسمية مباشرة",
+    "minOs": "ويندوز 10 / 11 (64-bit)",
+    "badge": "الإصدار 2.0.0 · ويندوز 10 / 11 (64-bit) · تخزين تلقائي على القرص D"
+  }
 }
