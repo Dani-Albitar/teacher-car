@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Teacher Car (تيتشر كار) v2.0 — Official Download Website Stylesheet
+   Teacher Car (تيتشر كار) v2.1 — Official Download Website Stylesheet
    Direction C: Warm Stone Light Default + Handcrafted Asphalt Dark Mode
    Self-hosted Tajawal Typography | Zero Positive Letter-Spacing | RTL Native
    ========================================================================== */
@@ -190,7 +190,7 @@
   --wa-btn-text: #F4F2EE;
   --wa-phone-text: #C2BEB7;
   --wa-divider: #454C58;
-  --wa-badge-bg: #168A47;
+  --wa-badge-bg: #15803D;
   --wa-badge-fg: #FFFFFF;
   --wa-badge-border: #25C064;
 
@@ -303,7 +303,6 @@ button {
   direction: ltr;
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
-  display: inline-block;
 }
 
 .nowrap-inline {
@@ -1959,7 +1958,9 @@ ol {
   font-size: 13px;
   color: var(--ink-muted);
   margin-top: 3px;
+  max-width: 100%;
   overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .download-vault__badge {
@@ -2010,16 +2011,20 @@ ol {
 }
 
 .spec-box__value {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-primary);
   overflow-wrap: anywhere;
+  max-width: 100%;
+  text-align: right;
 }
 
 .spec-box__value--verified {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   color: var(--profit-fg);
 }
 
@@ -2379,7 +2384,7 @@ ol {
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--accent-tint-ink);
 }
 
 .footer-contact-card {
@@ -2519,8 +2524,66 @@ ol {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Tablet <= 1024px | Mobile <= 768px | Compact <= 420px)
+   Responsive Breakpoints (Laptop <= 1180px | Tablet <= 1024px | Mobile <= 768px | Compact <= 520px / 440px)
    ========================================================================== */
+@media (max-width: 1180px) {
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+  }
+
+  .brand-lockup__name {
+    font-size: 18.5px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding: 8px 8px;
+    font-size: 14px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-actions .theme-toggle-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .nav-actions .theme-toggle-btn [data-theme-label] {
+    display: none;
+  }
+
+  .nav-actions .btn-sm {
+    padding: 9px 14px;
+    font-size: 13.5px;
+    gap: 7px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .footer-contact-card .btn-whatsapp {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding-block: 11px;
+  }
+
+  .footer-contact-card .btn-whatsapp-phone {
+    border-right: none;
+    padding-right: 0;
+    font-size: 13.5px;
+  }
+}
+
 @media (max-width: 1024px) {
   .nav-links,
   .nav-actions {
@@ -2766,6 +2829,22 @@ ol {
   }
 }
 
+@media (max-width: 520px) {
+  .btn-whatsapp,
+  .hero-ctas .btn-whatsapp {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding-block: 11px;
+  }
+
+  .btn-whatsapp-phone {
+    border-right: none;
+    padding-right: 0;
+    font-size: 13.5px;
+  }
+}
+
 @media (max-width: 440px) {
   .container {
     padding-inline: 16px;
@@ -2801,18 +2880,6 @@ ol {
   .btn {
     padding: 12px 14px;
     font-size: 14.5px;
-  }
-
-  .btn-whatsapp {
-    flex-direction: column;
-    gap: 5px;
-    padding-block: 11px;
-  }
-
-  .btn-whatsapp-phone {
-    border-right: none;
-    padding-right: 0;
-    font-size: 13.5px;
   }
 
   .download-specs-grid {
